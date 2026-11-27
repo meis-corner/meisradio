@@ -162,8 +162,8 @@ async fn fetch_lrclib(
     if let Ok(resp) = state
         .http_client
         .get(&exact_url)
-        .header("User-Agent", "MeisRadio/1.0.5 (https://github.com/subzerofroze/meisradio)")
-        .header("Lrclib-Client", "MeisRadio/1.0.5")
+        .header("User-Agent", concat!("MeisRadio/", env!("CARGO_PKG_VERSION"), " (https://github.com/subzerofroze/meisradio)"))
+        .header("Lrclib-Client", concat!("MeisRadio/", env!("CARGO_PKG_VERSION")))
         .timeout(Duration::from_secs(8))
         .send()
         .await
@@ -189,7 +189,7 @@ async fn fetch_lrclib(
     let resp = state
         .http_client
         .get(&search_url)
-        .header("User-Agent", "MeisRadio/1.0.5 (https://github.com/subzerofroze/meisradio)")
+        .header("User-Agent", concat!("MeisRadio/", env!("CARGO_PKG_VERSION"), " (https://github.com/subzerofroze/meisradio)"))
         .timeout(Duration::from_secs(8))
         .send()
         .await

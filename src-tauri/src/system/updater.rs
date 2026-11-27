@@ -10,6 +10,8 @@ use tauri_plugin_updater::UpdaterExt;
 pub struct UpdaterStatus {
     pub status: String,
     pub version: String,
+    pub current_version: String,
+    pub latest_version: Option<String>,
     pub release_notes: Option<String>,
     pub release_date: Option<String>,
     pub progress_percent: f64,
@@ -26,6 +28,8 @@ fn status_store() -> &'static Mutex<UpdaterStatus> {
         Mutex::new(UpdaterStatus {
             status: "idle".into(),
             version: env!("CARGO_PKG_VERSION").into(),
+            current_version: env!("CARGO_PKG_VERSION").into(),
+            latest_version: None,
             release_notes: None,
             release_date: None,
             progress_percent: 0.0,
@@ -76,6 +80,7 @@ pub async fn updater_check(app: AppHandle) -> Result<Value, String> {
             let mut st = status_store().lock();
             st.status = "available".into();
             st.version = update.version.clone();
+            st.latest_version = Some(update.version.clone());
             st.release_notes = update.body.clone();
             st.release_date = update.date.map(|d| d.to_string());
             let snap = st.clone();

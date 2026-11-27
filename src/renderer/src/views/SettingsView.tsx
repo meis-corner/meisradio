@@ -1665,7 +1665,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     : 'Software Update (Auto-Updater)'}
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-theme-10/20 text-theme-10 border border-theme-10/30">
-                  v{updaterStatus?.currentVersion || '1.0.0'}
+                  v{updaterStatus?.currentVersion || updaterStatus?.version || '2.0.0'}
                 </span>
               </div>
               {updaterStatus?.status && updaterStatus.status !== 'idle' && (

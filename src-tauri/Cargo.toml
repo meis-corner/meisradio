@@ -1,6 +1,6 @@
 [package]
 name = "meisradio"
-version = "1.0.5"
+version = "2.0.0"
 description = "Mei's Radio - Audiophile Desktop Media Player"
 authors = ["subzerofroze"]
 edition = "2021"

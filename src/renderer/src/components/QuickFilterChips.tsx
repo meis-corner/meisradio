@@ -108,7 +108,7 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
         <Heart
           size={14}
           className={
-            activeFilter === 'favorites' ? 'fill-white text-white' : 'text-rose-500 fill-rose-500'
+            activeFilter === 'favorites' ? 'fill-white text-white' : 'text-zinc-300 fill-zinc-300'
           }
         />
       ),
@@ -121,7 +121,7 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
       icon: (
         <Sparkles
           size={14}
-          className={activeFilter === 'lossless' ? 'text-white' : 'text-emerald-400'}
+          className={activeFilter === 'lossless' ? 'text-white' : 'text-zinc-300'}
         />
       ),
       count: counts.lossless,
@@ -131,7 +131,7 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
       id: 'hires',
       label: t('quickFilter.filterHiRes') || 'Hi-Res',
       icon: (
-        <Zap size={14} className={activeFilter === 'hires' ? 'text-white' : 'text-amber-400'} />
+        <Zap size={14} className={activeFilter === 'hires' ? 'text-white' : 'text-zinc-300'} />
       ),
       count: counts.hires,
       showBadge: counts.hires > 0
@@ -140,7 +140,7 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
       id: 'dsd',
       label: t('quickFilter.filterDsd') || 'DSD',
       icon: (
-        <Disc3 size={14} className={activeFilter === 'dsd' ? 'text-white' : 'text-purple-400'} />
+        <Disc3 size={14} className={activeFilter === 'dsd' ? 'text-white' : 'text-zinc-300'} />
       ),
       count: counts.dsd,
       showBadge: counts.dsd > 0
@@ -153,7 +153,7 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
       id: 'cue',
       label: t('quickFilter.filterCue') || 'CUE Albums',
       icon: (
-        <Layers size={14} className={activeFilter === 'cue' ? 'text-white' : 'text-cyan-400'} />
+        <Layers size={14} className={activeFilter === 'cue' ? 'text-white' : 'text-zinc-300'} />
       ),
       count: counts.cue,
       showBadge: true
@@ -211,7 +211,7 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
             aria-label={t('duplicateFinder.duplicateFinder') || 'Duplicate Track Finder'}
             className="sys-btn flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white bg-zinc-800/60 hover:bg-zinc-700/80 border border-zinc-700/50 transition cursor-pointer shadow-sm"
           >
-            <Copy size={14} className="text-amber-400 shrink-0" />
+            <Copy size={14} className="text-zinc-300 shrink-0" />
             <span className="btn-text">{t('duplicateFinder.duplicateFinder') || 'Duplicates'}</span>
           </button>
         )}
@@ -221,9 +221,9 @@ export const QuickFilterChips: React.FC<QuickFilterChipsProps> = ({
             onClick={onOpenSmartPlaylists}
             title={t('smartPlaylists.smartPlaylists') || 'Smart Playlists'}
             aria-label={t('smartPlaylists.smartPlaylists') || 'Smart Playlists'}
-            className="sys-btn flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-theme-10 hover:text-white bg-theme-10/10 hover:bg-theme-10/25 border border-theme-10/30 transition cursor-pointer shadow-sm"
+            className="sys-btn flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white bg-zinc-800/60 hover:bg-zinc-700/80 border border-zinc-700/50 transition cursor-pointer shadow-sm"
           >
-            <SlidersHorizontal size={14} className="shrink-0" />
+            <SlidersHorizontal size={14} className="text-zinc-300 shrink-0" />
             <span className="btn-text">
               {t('smartPlaylists.smartPlaylists') || 'Smart Playlists'}
             </span>

@@ -128,7 +128,8 @@ export const UserPlaylistsView: React.FC<UserPlaylistsViewProps> = ({
                   </p>
                 )}
                 <p className="text-sm text-zinc-400 mb-4">
-                  {activeUserPlaylistTracks.length} {t('common.songs')}
+                  {activeUserPlaylistTracks.length}{' '}
+                  {t('common.songs', { count: activeUserPlaylistTracks.length })}
                 </p>
 
                 <div className="flex items-center gap-3">
@@ -220,7 +221,8 @@ export const UserPlaylistsView: React.FC<UserPlaylistsViewProps> = ({
             {searchQuery ? t('userPlaylistsView.searchResults') : t('userPlaylistsView.title')}
           </h2>
           <span className="text-zinc-500 text-xs sm:text-sm mb-1 whitespace-nowrap hidden sm:inline">
-            {userPlaylists.length} {t('userPlaylistsView.playlistCount')}
+            {userPlaylists.length}{' '}
+            {t('userPlaylistsView.playlistCount', { count: userPlaylists.length })}
           </span>
         </div>
         <button
@@ -326,7 +328,8 @@ export const UserPlaylistsView: React.FC<UserPlaylistsViewProps> = ({
                           </div>
                           <div className="col-span-3 text-center">
                             <span className="px-2.5 py-1 rounded-full bg-theme-30/60 text-xs font-semibold text-zinc-300">
-                              {pl.trackIds?.length || 0} {t('common.songs')}
+                              {pl.trackIds?.length || 0}{' '}
+                              {t('common.songs', { count: pl.trackIds?.length || 0 })}
                             </span>
                           </div>
                           <div className="col-span-2 flex items-center justify-end gap-2">
@@ -397,7 +400,8 @@ export const UserPlaylistsView: React.FC<UserPlaylistsViewProps> = ({
                         </div>
                         <div className="flex items-center gap-4 shrink-0">
                           <span className="text-xs text-zinc-400 font-mono">
-                            {pl.trackIds?.length || 0} {t('common.songs')}
+                            {pl.trackIds?.length || 0}{' '}
+                            {t('common.songs', { count: pl.trackIds?.length || 0 })}
                           </span>
                           <button
                             onClick={(e) => {
@@ -480,7 +484,8 @@ export const UserPlaylistsView: React.FC<UserPlaylistsViewProps> = ({
                             {pl.name}
                           </h3>
                           <p className="text-xs text-zinc-400 mt-0.5">
-                            {pl.trackIds?.length || 0} {t('common.songs')}
+                            {pl.trackIds?.length || 0}{' '}
+                            {t('common.songs', { count: pl.trackIds?.length || 0 })}
                           </p>
                         </div>
                         <button

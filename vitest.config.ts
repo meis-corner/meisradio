@@ -1,15 +1,14 @@
 import { defineConfig } from 'vitest/config'
-import path from 'path'
+import { resolve } from 'path'
 
 export default defineConfig({
-  test: {
-    environment: 'node',
-    include: ['tests/**/*.test.ts'],
-    globals: true
-  },
   resolve: {
     alias: {
-      '@renderer': path.resolve(__dirname, 'src/renderer/src')
+      '@renderer': resolve(__dirname, 'src/renderer/src')
     }
+  },
+  test: {
+    include: ['tests/**/*.test.ts'],
+    environment: 'node'
   }
 })

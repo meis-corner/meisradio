@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { X, Download, Upload, FileText, ShieldCheck, Database } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { useUIStore } from '../../stores/uiStore'
 import { useLibraryStore } from '../../stores/libraryStore'
@@ -277,14 +277,7 @@ export const BackupModal: React.FC = () => {
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400">
-                  <Database size={22} />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-white">{t('backup.title')}</h2>
-                </div>
-              </div>
+              <h2 className="text-lg font-bold text-white">{t('backup.title')}</h2>
               <button
                 onClick={() => setShow(false)}
                 className="p-1.5 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white transition"
@@ -297,42 +290,41 @@ export const BackupModal: React.FC = () => {
             <div className="py-5 space-y-6">
               {/* Section 1: M3U8 Playlist Export / Import */}
               <div className="bg-zinc-950/60 border border-zinc-800/80 p-4 rounded-2xl space-y-3">
-                <h3 className="text-xs font-bold text-zinc-200 flex items-center gap-2">
-                  <FileText size={15} className="text-emerald-400" />
-                  {t('backup.m3u8Title')}
-                </h3>
+                <h3 className="text-xs font-bold text-zinc-200">{t('backup.m3u8Title')}</h3>
 
                 <div className="flex gap-2 items-center pt-1">
                   <select
                     value={selectedPlaylistId}
                     onChange={(e) => setSelectedPlaylistId(e.target.value)}
-                    className="flex-1 bg-zinc-900 border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                    className="flex-1 bg-zinc-900 border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-zinc-500"
                   >
                     {userPlaylists.length === 0 ? (
                       <option value="">{t('backup.noPlaylist')}</option>
                     ) : (
-                      userPlaylists.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name} ({p.trackIds?.length || p.tracks?.length || 0}{' '}
-                          {t('common.tracks')})
-                        </option>
-                      ))
+                      userPlaylists.map((p) => {
+                        const cnt = p.trackIds?.length || p.tracks?.length || 0
+                        return (
+                          <option key={p.id} value={p.id}>
+                            {p.name} ({cnt} {t('common.tracks', { count: cnt })})
+                          </option>
+                        )
+                      })
                     )}
                   </select>
 
                   <button
                     onClick={handleExportM3U8}
                     disabled={userPlaylists.length === 0}
-                    className="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center gap-1.5 transition shrink-0"
+                    className="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 disabled:opacity-50 text-white text-xs font-semibold transition shrink-0 cursor-pointer"
                   >
-                    <Download size={14} /> {t('backup.exportM3u8')}
+                    {t('backup.exportM3u8')}
                   </button>
                 </div>
 
                 <div className="pt-2 border-t border-zinc-900 flex justify-between items-center">
                   <span className="text-[11px] text-zinc-500">{t('backup.importLabel')}</span>
-                  <label className="cursor-pointer px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-xs font-medium flex items-center gap-1.5 transition">
-                    <Upload size={13} /> {t('backup.importM3u8')}
+                  <label className="cursor-pointer px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-xs font-medium transition">
+                    {t('backup.importM3u8')}
                     <input
                       type="file"
                       accept=".m3u,.m3u8"
@@ -345,21 +337,18 @@ export const BackupModal: React.FC = () => {
 
               {/* Section 2: Full System Config Backup */}
               <div className="bg-zinc-950/60 border border-zinc-800/80 p-4 rounded-2xl space-y-3">
-                <h3 className="text-xs font-bold text-zinc-200 flex items-center gap-2">
-                  <ShieldCheck size={15} className="text-purple-400" />
-                  {t('backup.jsonTitle')}
-                </h3>
+                <h3 className="text-xs font-bold text-zinc-200">{t('backup.jsonTitle')}</h3>
 
                 <div className="flex gap-3 pt-1">
                   <button
                     onClick={handleExportFullBackup}
-                    className="flex-1 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 text-purple-300 text-xs font-semibold flex items-center justify-center gap-2 transition"
+                    className="flex-1 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 hover:text-white text-xs font-semibold flex items-center justify-center transition cursor-pointer"
                   >
-                    <Download size={15} /> {t('backup.backupConfig')}
+                    {t('backup.backupConfig')}
                   </button>
 
-                  <label className="flex-1 cursor-pointer py-2.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700/80 text-zinc-300 hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
-                    <Upload size={15} /> {t('backup.restoreBackup')}
+                  <label className="flex-1 cursor-pointer py-2.5 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700/80 text-zinc-300 hover:text-white text-xs font-semibold flex items-center justify-center transition">
+                    {t('backup.restoreBackup')}
                     <input
                       type="file"
                       accept=".json"

@@ -115,7 +115,8 @@ export const FolderPlaylistsView: React.FC<FolderPlaylistsViewProps> = ({
                   {activePlaylist.name}
                 </h2>
                 <p className="text-sm text-zinc-400 mb-4">
-                  {processedPlaylistTracks.length} {t('common.songs')}
+                  {processedPlaylistTracks.length}{' '}
+                  {t('common.songs', { count: processedPlaylistTracks.length })}
                 </p>
 
                 <div className="flex items-center gap-3">
@@ -193,7 +194,7 @@ export const FolderPlaylistsView: React.FC<FolderPlaylistsViewProps> = ({
             {searchQuery ? t('playlistsView.searchResults') : t('playlistsView.title')}
           </h2>
           <span className="text-zinc-500 text-xs sm:text-sm mb-1 whitespace-nowrap hidden sm:inline">
-            {playlists.length} {t('userPlaylistsView.playlistCount')}
+            {playlists.length} {t('userPlaylistsView.playlistCount', { count: playlists.length })}
           </span>
         </div>
         {!searchQuery && (
@@ -313,7 +314,7 @@ export const FolderPlaylistsView: React.FC<FolderPlaylistsViewProps> = ({
                   <span>
                     {language === 'vi'
                       ? `Hiển thị ${visiblePlaylists.length} / ${matchedPlaylists.length} danh sách phát (Cuộn xuống để tải thêm)`
-                      : `Showing ${visiblePlaylists.length} / ${matchedPlaylists.length} playlists (Scroll down to load more)`}
+                      : `Showing ${visiblePlaylists.length} / ${matchedPlaylists.length} ${matchedPlaylists.length === 1 ? 'playlist' : 'playlists'} (Scroll down to load more)`}
                   </span>
                 </div>
               )}

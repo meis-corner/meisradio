@@ -90,6 +90,7 @@ out
 # Nuxt.js build / generate output
 .nuxt
 dist
+dist-web/
 
 # Gatsby files
 .cache/
@@ -135,13 +136,15 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-#FFmpeg
+# External binaries
 resources/bin/ffmpeg.exe
 resources/bin/ffprobe.exe
 resources/bin/mpv.exe
+resources/bin/yt-dlp.exe
 
-#src-tauri
-src-tauri/
+# Tauri v2 / Rust
+src-tauri/target/
+src-tauri/gen/schemas/
 
 #memory-bank
 .antigravityrules

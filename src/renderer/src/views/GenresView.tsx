@@ -67,8 +67,10 @@ export const GenresView: React.FC<GenresViewProps> = ({
                 {activeGenre.name}
               </h2>
               <p className="text-sm text-zinc-400 mb-4">
-                {activeGenre.tracks.length} {t('common.songs')} • {activeGenre.artistCount}{' '}
-                {t('artistsView.artistCount')}
+                {activeGenre.tracks.length}{' '}
+                {t('common.songs', { count: activeGenre.tracks.length })} •{' '}
+                {activeGenre.artistCount}{' '}
+                {t('artistsView.artistCount', { count: activeGenre.artistCount })}
               </p>
               <div className="flex items-center gap-3">
                 <button
@@ -140,8 +142,8 @@ export const GenresView: React.FC<GenresViewProps> = ({
             {searchQuery ? t('genresView.searchResults') : t('genresView.title')}
           </h2>
           <span className="text-zinc-500 text-xs sm:text-sm mb-1 whitespace-nowrap hidden sm:inline">
-            {genresData.length} {t('genresView.genreCount')} • {libraryTracks.length}{' '}
-            {t('common.songs')}
+            {genresData.length} {t('genresView.genreCount', { count: genresData.length })} •{' '}
+            {libraryTracks.length} {t('common.songs', { count: libraryTracks.length })}
           </span>
         </div>
       </div>
@@ -203,7 +205,8 @@ export const GenresView: React.FC<GenresViewProps> = ({
                               {genre.name}
                             </h4>
                             <p className="text-xs text-zinc-500 truncate mt-0.5">
-                              {genre.artistCount} {t('artistsView.artistCount')}
+                              {genre.artistCount}{' '}
+                              {t('artistsView.artistCount', { count: genre.artistCount })}
                             </p>
                           </div>
                         </div>
@@ -274,8 +277,9 @@ export const GenresView: React.FC<GenresViewProps> = ({
                         </div>
                         <div className="flex items-center gap-4 shrink-0">
                           <span className="text-xs text-zinc-400 font-mono">
-                            {genre.trackCount} {t('common.songs')} • {genre.artistCount}{' '}
-                            {t('artistsView.artistCount')}
+                            {genre.trackCount} {t('common.songs', { count: genre.trackCount })} •{' '}
+                            {genre.artistCount}{' '}
+                            {t('artistsView.artistCount', { count: genre.artistCount })}
                           </span>
                           <button
                             onClick={(e) => {
@@ -342,8 +346,9 @@ export const GenresView: React.FC<GenresViewProps> = ({
                         {genre.name}
                       </h3>
                       <p className="text-xs text-zinc-400 mt-1">
-                        {genre.trackCount} {t('common.songs')} • {genre.artistCount}{' '}
-                        {t('artistsView.artistCount')}
+                        {genre.trackCount} {t('common.songs', { count: genre.trackCount })} •{' '}
+                        {genre.artistCount}{' '}
+                        {t('artistsView.artistCount', { count: genre.artistCount })}
                       </p>
                     </div>
                   </div>

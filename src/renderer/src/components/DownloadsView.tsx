@@ -70,17 +70,17 @@ const SearchResultRow = React.memo<SearchResultRowProps>(
 
     return (
       <div className="pb-2.5">
-        <div className="bg-zinc-900/50 hover:bg-zinc-800/60 border border-zinc-800/80 hover:border-zinc-700/80 p-3.5 rounded-2xl flex items-center justify-between gap-4 transition group">
+        <div className="bg-theme-60/40 hover:bg-theme-30/50 border border-theme-30/50 hover:border-theme-30 p-3.5 rounded-2xl flex items-center justify-between gap-4 transition group">
           {/* FILE INFO */}
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-2">
               {/* AUDIO FORMAT BADGES */}
               {item.isLossless ? (
-                <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold tracking-wider uppercase shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-theme-30/70 text-zinc-200 border border-theme-30 text-[10px] font-bold tracking-wider uppercase shrink-0">
                   {item.ext} {item.bitDepth ? `${item.bitDepth}-BIT` : ''}
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-zinc-700 text-[10px] font-bold tracking-wider uppercase shrink-0">
+                <span className="px-2 py-0.5 rounded-md bg-theme-60/60 text-zinc-300 border border-theme-30/70 text-[10px] font-bold tracking-wider uppercase shrink-0">
                   {item.ext} {item.bitrate ? `${item.bitrate}k` : ''}
                 </span>
               )}
@@ -127,18 +127,18 @@ const SearchResultRow = React.memo<SearchResultRowProps>(
           <div className="flex items-center gap-3 shrink-0">
             {/* SLOTS BADGE */}
             {item.slots ? (
-              <span className="text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">
+              <span className="text-[11px] text-zinc-200 bg-theme-30/70 border border-theme-30 px-2.5 py-1 rounded-full font-medium">
                 {t('downloads.freeSlot')}
               </span>
             ) : (
-              <span className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-full font-medium">
+              <span className="text-[11px] text-zinc-400 bg-theme-60/60 border border-theme-30/60 px-2.5 py-1 rounded-full font-medium">
                 {t('downloads.queued').replace('{place}', String(item.queueLength || 1))}
               </span>
             )}
 
             {isCompleted ? (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                <span className="text-xs text-zinc-200 font-medium flex items-center gap-1">
                   <Check size={14} /> {t('downloads.completed')}
                 </span>
                 {onPlay && download && (
@@ -156,7 +156,7 @@ const SearchResultRow = React.memo<SearchResultRowProps>(
                         format: item.ext
                       })
                     }
-                    className="p-2 rounded-xl bg-theme-10 hover:bg-theme-10/90 text-white transition cursor-pointer"
+                    className="p-2 rounded-xl bg-theme-30/80 hover:bg-theme-30 border border-theme-30 text-white transition cursor-pointer"
                     title={t('downloads.playNow')}
                   >
                     <Play size={14} className="fill-current" />
@@ -165,13 +165,13 @@ const SearchResultRow = React.memo<SearchResultRowProps>(
               </div>
             ) : isBeingDownloaded && download ? (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-theme-10 font-medium">
+                <span className="text-xs text-zinc-200 font-medium">
                   {Math.round((download.progress || 0) * 100)}%
                 </span>
                 <button
                   type="button"
                   onClick={() => onCancel(download.id)}
-                  className="p-1.5 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition cursor-pointer"
+                  className="p-1.5 rounded-lg bg-theme-30/70 hover:bg-theme-30 text-zinc-300 hover:text-white transition cursor-pointer"
                   title={t('downloads.cancel')}
                 >
                   <X size={14} />
@@ -181,7 +181,7 @@ const SearchResultRow = React.memo<SearchResultRowProps>(
               <button
                 type="button"
                 onClick={() => onDownload(item)}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-theme-10 hover:bg-theme-10/90 text-white text-xs font-semibold shadow-md shadow-theme-10/20 transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-theme-30/80 hover:bg-theme-30 border border-theme-30 text-white text-xs font-semibold transition cursor-pointer"
               >
                 <Download size={14} />
                 <span>{t('downloads.downloadNow')}</span>
@@ -515,10 +515,10 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
       }`}
     >
       {/* 1. HEADER SECTION */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-theme-30/40 pb-4 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-theme-30/50 pb-4 shrink-0">
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <div className="w-12 h-12 rounded-2xl bg-theme-10/15 border border-theme-10/30 text-theme-10 flex items-center justify-center shadow-lg shadow-theme-10/10 shrink-0">
-            <FolderDown size={24} className="text-theme-10" />
+          <div className="w-12 h-12 rounded-2xl bg-theme-60/40 border border-theme-30/60 text-zinc-200 flex items-center justify-center shrink-0">
+            <FolderDown size={24} />
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white flex items-center gap-2 min-w-0">
@@ -531,17 +531,17 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
         <div className="flex items-center gap-3 shrink-0">
           {connected ? (
             <div
-              className="flex items-center gap-2.5 bg-zinc-900/70 border border-emerald-500/30 px-3 py-2 rounded-xl"
+              className="flex items-center gap-2.5 bg-theme-60/40 border border-theme-30/60 px-3 py-2 rounded-xl"
               title={t('downloads.connectedAs').replace('{username}', username || 'User')}
             >
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/60 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
               </span>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-1 rounded-md bg-zinc-800 hover:bg-red-500/20 text-zinc-300 hover:text-red-400 border border-zinc-700/60 transition cursor-pointer"
+                className="p-1 rounded-md bg-theme-30/60 hover:bg-theme-30 text-zinc-300 hover:text-white border border-theme-30/70 transition cursor-pointer"
                 title={t('downloads.logout')}
               >
                 <LogOut size={13} />
@@ -549,14 +549,14 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
             </div>
           ) : isConnecting ? (
             <div
-              className="flex items-center justify-center p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400"
+              className="flex items-center justify-center p-2 rounded-xl bg-theme-60/40 border border-theme-30/60 text-zinc-200"
               title={t('downloads.connecting')}
             >
               <Loader2 size={16} className="animate-spin" />
             </div>
           ) : (
             <div
-              className="flex items-center justify-center p-2 rounded-xl bg-zinc-800/80 border border-zinc-700/60 text-zinc-400"
+              className="flex items-center justify-center p-2 rounded-xl bg-theme-60/40 border border-theme-30/50 text-zinc-400"
               title={t('downloads.disconnected')}
             >
               <User size={16} />
@@ -566,9 +566,9 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
       </div>
 
       {/* 2. DOWNLOAD FOLDER SELECTION BAR */}
-      <div className="bg-zinc-900/60 border border-theme-30/40 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 shrink-0">
+      <div className="bg-theme-60/40 border border-theme-30/60 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4 shrink-0 shadow-sm">
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <div className="w-9 h-9 rounded-xl bg-zinc-800 flex items-center justify-center text-zinc-400 shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-theme-30/60 border border-theme-30/50 flex items-center justify-center text-zinc-300 shrink-0">
             <FolderOpen size={18} />
           </div>
           <div className="min-w-0 flex-1">
@@ -585,7 +585,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
           <button
             type="button"
             onClick={handleSelectFolder}
-            className="sys-btn flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700/60 transition cursor-pointer"
+            className="sys-btn flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-theme-30/60 hover:bg-theme-30 text-zinc-200 text-xs font-medium border border-theme-30/70 transition cursor-pointer"
             title={t('downloads.changeFolder')}
           >
             <FolderSearch size={14} />
@@ -594,7 +594,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
           <button
             type="button"
             onClick={handleOpenFolder}
-            className="sys-btn flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700/60 transition cursor-pointer"
+            className="sys-btn flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-theme-30/60 hover:bg-theme-30 text-zinc-200 text-xs font-medium border border-theme-30/70 transition cursor-pointer"
             title={t('downloads.openFolder')}
           >
             <ExternalLink size={14} />
@@ -605,7 +605,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
 
       {/* 3. NOT CONNECTED CALLOUT / LOGIN HERO (IF NOT LOGGED IN) */}
       {!connected && (
-        <div className="bg-gradient-to-br from-theme-10/10 via-zinc-900/80 to-zinc-950 border border-theme-10/30 rounded-3xl p-6 lg:p-8 relative overflow-hidden shrink-0">
+        <div className="bg-theme-60/40 border border-theme-30/60 rounded-3xl p-6 lg:p-8 relative overflow-hidden shrink-0 shadow-sm">
           <div className="max-w-2xl space-y-4">
             <h2 className="text-2xl font-bold text-white">{t('downloads.loginOrRegister')}</h2>
 
@@ -625,7 +625,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                     value={loginUser}
                     onChange={(e) => setLoginUser(e.target.value)}
                     placeholder="VD: audiolover99"
-                    className="w-full bg-zinc-950/80 border border-zinc-700/70 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-theme-10 transition"
+                    className="w-full bg-theme-60/70 border border-theme-30/70 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-zinc-500 transition"
                   />
                 </div>
               </div>
@@ -645,7 +645,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                     value={loginPass}
                     onChange={(e) => setLoginPass(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-zinc-950/80 border border-zinc-700/70 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-theme-10 transition"
+                    className="w-full bg-theme-60/70 border border-theme-30/70 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-zinc-500 transition"
                   />
                 </div>
               </div>
@@ -656,7 +656,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                   id="rememberLogin"
                   checked={rememberLogin}
                   onChange={(e) => setRememberLogin(e.target.checked)}
-                  className="rounded border-zinc-700 text-theme-10 focus:ring-theme-10 cursor-pointer"
+                  className="rounded border-theme-30 accent-zinc-200 cursor-pointer"
                 />
                 <label htmlFor="rememberLogin" className="text-xs text-zinc-400 cursor-pointer">
                   {t('downloads.autoLogin')}
@@ -664,7 +664,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
               </div>
 
               {loginError && (
-                <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-theme-30/70 border border-theme-30 text-zinc-200 text-xs flex items-center gap-2">
                   <AlertCircle size={15} className="shrink-0" />
                   <span>{loginError}</span>
                 </div>
@@ -673,7 +673,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
               <button
                 type="submit"
                 disabled={isLoggingIn}
-                className="w-full py-2.5 px-4 rounded-xl bg-theme-10 hover:bg-theme-10/90 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-theme-10/20 transition cursor-pointer disabled:opacity-50"
+                className="w-full py-2.5 px-4 rounded-xl bg-theme-30/80 hover:bg-theme-30 border border-theme-30 text-white font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-50"
               >
                 {isLoggingIn ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -691,21 +691,21 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
       {connected && (
         <div className="flex flex-col space-y-4 flex-1 min-h-0">
           {/* TAB SWITCHER */}
-          <div className="flex items-center justify-between gap-4 border-b border-zinc-800 pb-2 shrink-0">
+          <div className="flex items-center justify-between gap-4 border-b border-theme-30/50 pb-2 shrink-0">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setActiveTab('search')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
                   activeTab === 'search'
-                    ? 'bg-theme-10 text-white shadow-md shadow-theme-10/20'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-theme-30/80 text-white border border-theme-30'
+                    : 'text-zinc-400 hover:text-white hover:bg-theme-60/40 border border-transparent'
                 }`}
               >
                 <Search size={15} />
                 <span>{t('downloads.tabSearch')}</span>
                 {searchResults.length > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px]">
+                  <span className="px-1.5 py-0.5 rounded-full bg-theme-30 text-[10px]">
                     {filteredAndSortedResults.length}
                   </span>
                 )}
@@ -716,8 +716,8 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                 onClick={() => setActiveTab('transfers')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer relative ${
                   activeTab === 'transfers'
-                    ? 'bg-theme-10 text-white shadow-md shadow-theme-10/20'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-theme-30/80 text-white border border-theme-30'
+                    : 'text-zinc-400 hover:text-white hover:bg-theme-60/40 border border-transparent'
                 }`}
               >
                 <Download size={15} />
@@ -726,8 +726,8 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                   <span
                     className={`px-1.5 py-0.5 rounded-full text-[10px] ${
                       activeDownloadsCount > 0
-                        ? 'bg-emerald-500 text-white font-bold'
-                        : 'bg-white/20 text-zinc-200'
+                        ? 'bg-zinc-200 text-zinc-950 font-bold'
+                        : 'bg-theme-30 text-zinc-200'
                     }`}
                   >
                     {activeDownloadsCount > 0 ? activeDownloadsCount : downloadsList.length}
@@ -740,7 +740,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
               <button
                 type="button"
                 onClick={handleClearCompleted}
-                className="sys-btn text-xs text-zinc-400 hover:text-red-400 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-white/5 transition cursor-pointer"
+                className="sys-btn text-xs text-zinc-400 hover:text-white flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-theme-30/50 transition cursor-pointer"
                 title={t('downloads.clearFinished')}
               >
                 <Trash2 size={13} />
@@ -765,7 +765,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t('downloads.searchPlaceholder')}
-                    className="w-full bg-zinc-900/80 border border-zinc-700/60 rounded-2xl py-2.5 pl-11 pr-10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-theme-10 focus:ring-1 focus:ring-theme-10 transition"
+                    className="w-full bg-theme-60/60 border border-theme-30/70 rounded-2xl py-2.5 pl-11 pr-10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition"
                   />
                   {searchQuery && (
                     <button
@@ -782,7 +782,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                   type="submit"
                   disabled={isSearching || !searchQuery.trim()}
                   title={t('downloads.searchButton')}
-                  className="sys-btn px-6 py-2.5 rounded-2xl bg-theme-10 hover:bg-theme-10/90 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-theme-10/20 transition cursor-pointer disabled:opacity-50"
+                  className="sys-btn px-6 py-2.5 rounded-2xl bg-theme-30 hover:bg-zinc-700 border border-theme-30 text-white font-semibold text-xs flex items-center gap-2 transition cursor-pointer disabled:opacity-50"
                 >
                   {isSearching ? (
                     <Loader2 size={16} className="animate-spin" />
@@ -797,7 +797,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
 
               {/* FILTERS & SORTERS BAR */}
               {searchResults.length > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs bg-zinc-900/40 p-2 rounded-xl border border-zinc-800/80 shrink-0">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-xs bg-theme-60/40 p-2 rounded-xl border border-theme-30/60 shrink-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="text-zinc-500 text-[11px] font-medium uppercase tracking-wider mr-1 flex items-center gap-1">
                       <ListFilter size={12} /> Lọc:
@@ -807,8 +807,8 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                       onClick={() => setFilterMode('all')}
                       className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                         filterMode === 'all'
-                          ? 'bg-zinc-800 text-white font-medium shadow-sm'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-theme-30 text-white border border-theme-30 font-medium'
+                          : 'text-zinc-400 hover:text-white border border-transparent'
                       }`}
                     >
                       {t('downloads.filterAll')}
@@ -818,8 +818,8 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                       onClick={() => setFilterMode('lossless')}
                       className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                         filterMode === 'lossless'
-                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 font-medium'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-theme-30 text-white border border-theme-30 font-medium'
+                          : 'text-zinc-400 hover:text-white border border-transparent'
                       }`}
                     >
                       {t('downloads.filterLossless')}
@@ -829,14 +829,14 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                       onClick={() => setFilterMode('320k')}
                       className={`px-2.5 py-1 rounded-lg transition cursor-pointer ${
                         filterMode === '320k'
-                          ? 'bg-zinc-800 text-white font-medium shadow-sm'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-theme-30 text-white border border-theme-30 font-medium'
+                          : 'text-zinc-400 hover:text-white border border-transparent'
                       }`}
                     >
                       {t('downloads.filter320k')}
                     </button>
 
-                    <div className="w-[1px] h-4 bg-zinc-700/60 mx-1" />
+                    <div className="w-[1px] h-4 bg-theme-30/60 mx-1" />
 
                     {/* Toggle button to combine free slots with format filter */}
                     <button
@@ -844,12 +844,12 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                       onClick={() => setOnlyFreeSlots(!onlyFreeSlots)}
                       className={`px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
                         onlyFreeSlots
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-theme-30 text-white border border-theme-30 font-medium'
+                          : 'text-zinc-400 hover:text-white border border-transparent'
                       }`}
                     >
                       <span
-                        className={`w-1.5 h-1.5 rounded-full ${onlyFreeSlots ? 'bg-emerald-400' : 'bg-zinc-600'}`}
+                        className={`w-1.5 h-1.5 rounded-full ${onlyFreeSlots ? 'bg-white' : 'bg-zinc-600'}`}
                       />
                       {t('downloads.filterFreeSlots')}
                     </button>
@@ -867,7 +867,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                       <select
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as any)}
-                        className="bg-zinc-800 border border-zinc-700/60 text-zinc-300 text-xs rounded-lg py-1 px-2.5 focus:outline-none cursor-pointer"
+                        className="bg-theme-60/80 border border-theme-30/70 text-zinc-200 text-xs rounded-lg py-1 px-2.5 focus:outline-none cursor-pointer"
                       >
                         <option value="relevance">{t('downloads.sortRelevance')}</option>
                         <option value="speed">{t('downloads.sortSpeed')}</option>
@@ -883,7 +883,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
               <div className="flex-1 min-h-0 w-full">
                 {isSearching ? (
                   <div className="flex flex-col items-center justify-center h-full py-20 text-zinc-500 space-y-3">
-                    <Loader2 size={32} className="animate-spin text-theme-10" />
+                    <Loader2 size={32} className="animate-spin text-zinc-300" />
                     <p className="text-sm font-medium">{t('downloads.searching')}</p>
                     <p className="text-xs text-zinc-600">
                       Đang quét các peer trên mạng P2P Soulseek...
@@ -905,7 +905,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                           setFilterMode('all')
                           setOnlyFreeSlots(false)
                         }}
-                        className="text-xs px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-theme-10 font-medium border border-zinc-700/60 transition cursor-pointer"
+                        className="text-xs px-3 py-1.5 rounded-lg bg-theme-30/80 hover:bg-theme-30 text-white font-medium border border-theme-30 transition cursor-pointer"
                       >
                         {t('downloads.resetFilter')}
                       </button>
@@ -956,7 +956,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                   return (
                     <div
                       key={dl.id}
-                      className="bg-zinc-900/60 border border-zinc-800/80 p-4 rounded-2xl space-y-2.5 transition"
+                      className="bg-theme-60/40 border border-theme-30/60 p-4 rounded-2xl space-y-2.5 transition"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
@@ -972,7 +972,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                             {dl.speed > 0 && (
                               <>
                                 <span>•</span>
-                                <span className="text-emerald-400 font-mono font-medium">
+                                <span className="text-zinc-200 font-mono font-medium">
                                   {formatSpeed(dl.speed)}
                                 </span>
                               </>
@@ -983,23 +983,23 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                         {/* STATUS BADGE & ACTIONS */}
                         <div className="flex items-center gap-2 shrink-0">
                           {isDone ? (
-                            <span className="text-xs text-emerald-400 font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30">
+                            <span className="text-xs text-white font-semibold px-2.5 py-1 rounded-full bg-theme-30/80 border border-theme-30">
                               {t('downloads.completed')}
                             </span>
                           ) : isErr ? (
-                            <span className="text-xs text-red-400 font-semibold px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30">
+                            <span className="text-xs text-zinc-200 font-semibold px-2.5 py-1 rounded-full bg-theme-30/60 border border-theme-30/80">
                               {dl.error || 'Lỗi'}
                             </span>
                           ) : isCancelled ? (
-                            <span className="text-xs text-zinc-400 px-2.5 py-1 rounded-full bg-zinc-800">
+                            <span className="text-xs text-zinc-400 px-2.5 py-1 rounded-full bg-theme-60/60 border border-theme-30/50">
                               Đã hủy
                             </span>
                           ) : dl.status === 'queued_peer' ? (
-                            <span className="text-xs text-amber-400 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30">
+                            <span className="text-xs text-zinc-300 px-2.5 py-1 rounded-full bg-theme-30/60 border border-theme-30/80">
                               {t('downloads.queued').replace('{place}', String(dl.queuePlace || 1))}
                             </span>
                           ) : (
-                            <span className="text-xs text-theme-10 font-semibold px-2.5 py-1 rounded-full bg-theme-10/15 border border-theme-10/30">
+                            <span className="text-xs text-zinc-200 font-semibold px-2.5 py-1 rounded-full bg-theme-30/60 border border-theme-30/80">
                               {dl.status === 'downloading' ? `${percent}%` : 'Đang chuẩn bị...'}
                             </span>
                           )}
@@ -1019,7 +1019,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                                       isLocal: true
                                     })
                                   }
-                                  className="p-2 rounded-xl bg-theme-10 hover:bg-theme-10/90 text-white transition cursor-pointer"
+                                  className="p-2 rounded-xl bg-theme-30/80 hover:bg-theme-30 border border-theme-30 text-white transition cursor-pointer"
                                   title={t('downloads.playNow')}
                                 >
                                   <Play size={14} className="fill-current" />
@@ -1028,7 +1028,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                               <button
                                 type="button"
                                 onClick={() => window.api.showInFolder(dl.destinationPath)}
-                                className="p-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition cursor-pointer"
+                                className="p-2 rounded-xl bg-theme-30/60 hover:bg-theme-30 border border-theme-30/70 text-zinc-300 hover:text-white transition cursor-pointer"
                                 title={t('downloads.showInFolder')}
                               >
                                 <FolderOpen size={14} />
@@ -1040,7 +1040,7 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
                             <button
                               type="button"
                               onClick={() => handleCancelDownload(dl.id)}
-                              className="p-2 rounded-xl bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition cursor-pointer"
+                              className="p-2 rounded-xl bg-theme-30/60 hover:bg-theme-30 border border-theme-30/70 text-zinc-300 hover:text-white transition cursor-pointer"
                               title={t('downloads.cancel')}
                             >
                               <X size={14} />
@@ -1051,9 +1051,9 @@ export const DownloadsView: React.FC<DownloadsViewProps> = ({ onPlayTrack }) => 
 
                       {/* PROGRESS BAR */}
                       {!isDone && !isErr && !isCancelled && (
-                        <div className="w-full bg-zinc-800 h-2 rounded-full overflow-hidden">
+                        <div className="w-full bg-theme-60/80 h-2 rounded-full overflow-hidden border border-theme-30/40">
                           <div
-                            className="bg-theme-10 h-full rounded-full transition-all duration-300"
+                            className="bg-gradient-to-r from-zinc-400 to-zinc-200 h-full rounded-full transition-all duration-300"
                             style={{ width: `${percent}%` }}
                           />
                         </div>

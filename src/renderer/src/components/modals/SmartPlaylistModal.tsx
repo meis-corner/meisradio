@@ -2,12 +2,8 @@ import React, { useState, useMemo, useEffect } from 'react'
 import {
   X,
   SlidersHorizontal,
-  Plus,
   Trash2,
-  Play,
-  Save,
-  CheckCircle2,
-  FolderPlus
+  Play
 } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { useLibraryStore } from '../../stores/libraryStore'
@@ -318,18 +314,13 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
           >
             {/* Header */}
             <div className="p-5 border-b border-zinc-800 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-theme-10/10 border border-theme-10/20 flex items-center justify-center text-theme-10">
-                  <SlidersHorizontal size={20} />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold text-white flex items-center gap-2">
-                    <span>{t('smartPlaylists.smartPlaylists')}</span>
-                    <span className="text-xs font-mono font-normal px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700/60">
-                      {smartPlaylists.length}
-                    </span>
-                  </h2>
-                </div>
+              <div>
+                <h2 className="text-base font-bold text-white flex items-center gap-2">
+                  <span>{t('smartPlaylists.smartPlaylists')}</span>
+                  <span className="text-xs font-mono font-normal px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700/60">
+                    {smartPlaylists.length}
+                  </span>
+                </h2>
               </div>
 
               <div className="flex items-center gap-2">
@@ -394,7 +385,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                       value={playlistName}
                       onChange={(e) => setPlaylistName(e.target.value)}
                       placeholder={t('smartPlaylists.listPlaceholder')}
-                      className="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-theme-10 font-medium"
+                      className="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-zinc-500 font-medium"
                     />
                   </div>
 
@@ -407,7 +398,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                         type="button"
                         onClick={() => setMatchAll(true)}
                         className={`flex-1 py-1 rounded-lg font-semibold transition cursor-pointer text-center ${
-                          matchAll ? 'bg-theme-10 text-white' : 'text-zinc-400 hover:text-zinc-200'
+                          matchAll ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-zinc-200'
                         }`}
                       >
                         {t('smartPlaylists.matchAllBtn')}
@@ -416,7 +407,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                         type="button"
                         onClick={() => setMatchAll(false)}
                         className={`flex-1 py-1 rounded-lg font-semibold transition cursor-pointer text-center ${
-                          !matchAll ? 'bg-theme-10 text-white' : 'text-zinc-400 hover:text-zinc-200'
+                          !matchAll ? 'bg-zinc-200 text-zinc-950' : 'text-zinc-400 hover:text-zinc-200'
                         }`}
                       >
                         {t('smartPlaylists.matchAnyBtn')}
@@ -434,10 +425,9 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                     <button
                       type="button"
                       onClick={handleAddRule}
-                      className="flex items-center gap-1 text-xs font-semibold text-theme-10 hover:brightness-110 bg-theme-10/10 border border-theme-10/30 px-2.5 py-1 rounded-lg transition cursor-pointer"
+                      className="text-xs font-semibold text-zinc-200 hover:bg-white/15 bg-white/10 border border-white/15 px-2.5 py-1 rounded-lg transition cursor-pointer"
                     >
-                      <Plus size={13} />
-                      <span>{t('smartPlaylists.addRule')}</span>
+                      + {t('smartPlaylists.addRule')}
                     </button>
                   </div>
 
@@ -472,7 +462,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                             }
                             handleUpdateRule(rule.id, newField, defaultOp, defaultVal)
                           }}
-                          className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-theme-10 font-medium cursor-pointer"
+                          className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-zinc-500 font-medium cursor-pointer"
                         >
                           <option value="format">{t('smartPlaylists.fieldFormat')}</option>
                           <option value="sampleRate">{t('smartPlaylists.fieldSampleRate')}</option>
@@ -496,7 +486,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                               rule.value
                             )
                           }
-                          className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-theme-10 font-medium cursor-pointer"
+                          className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-zinc-500 font-medium cursor-pointer"
                         >
                           {rule.field === 'format' ? (
                             <>
@@ -536,7 +526,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                             onChange={(e) =>
                               handleUpdateRule(rule.id, rule.field, rule.operator, e.target.value)
                             }
-                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-theme-10 flex-1 font-mono font-bold cursor-pointer"
+                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-zinc-500 flex-1 font-mono font-bold cursor-pointer"
                           >
                             <option value="FLAC">FLAC</option>
                             <option value="DSD">DSD (.dsf / .dff)</option>
@@ -552,7 +542,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                             onChange={(e) =>
                               handleUpdateRule(rule.id, rule.field, rule.operator, e.target.value)
                             }
-                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-theme-10 flex-1 font-mono cursor-pointer"
+                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-zinc-500 flex-1 font-mono cursor-pointer"
                           >
                             <option value="44100">44.1 kHz (CD Quality)</option>
                             <option value="48000">48.0 kHz</option>
@@ -569,7 +559,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                             onChange={(e) =>
                               handleUpdateRule(rule.id, rule.field, rule.operator, e.target.value)
                             }
-                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-theme-10 flex-1 font-mono cursor-pointer"
+                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-zinc-500 flex-1 font-mono cursor-pointer"
                           >
                             <option value="16">16-bit (Standard)</option>
                             <option value="24">24-bit (Hi-Res Master)</option>
@@ -590,7 +580,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                               handleUpdateRule(rule.id, rule.field, rule.operator, e.target.value)
                             }
                             placeholder={t('smartPlaylists.searchPlaceholder')}
-                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-theme-10 flex-1 font-medium"
+                            className="bg-zinc-900 border border-zinc-700/80 rounded-lg px-2.5 py-1.5 text-zinc-200 focus:outline-none focus:border-zinc-500 flex-1 font-medium"
                           />
                         )}
 
@@ -598,7 +588,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleDeleteRule(rule.id)}
-                          className="p-1.5 rounded-lg text-zinc-500 hover:text-red-400 hover:bg-zinc-800 transition cursor-pointer shrink-0"
+                          className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 transition cursor-pointer shrink-0"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -610,18 +600,15 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                 {/* Live Matches Count & Preview */}
                 <div className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <CheckCircle2 size={16} className="text-theme-10" />
-                      <span className="text-xs font-bold text-white">
-                        {t('smartPlaylists.matchedCount', { count: matchingTracks.length })}
-                      </span>
-                    </div>
+                    <span className="text-xs font-bold text-white">
+                      {t('smartPlaylists.matchedCount', { count: matchingTracks.length })}
+                    </span>
                     {matchingTracks.length > 0 && (
                       <button
                         onClick={() => handlePlayMatching(matchingTracks)}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-theme-10 text-white hover:brightness-110 transition cursor-pointer"
+                        className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-200 text-zinc-950 hover:bg-white transition cursor-pointer"
                       >
-                        <Play size={12} className="fill-white" />
+                        <Play size={12} className="fill-current" />
                         <span>{t('smartPlaylists.playNow')}</span>
                       </button>
                     )}
@@ -673,7 +660,6 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
               <div className="flex-1 overflow-y-auto p-5 space-y-3">
                 {smartPlaylists.length === 0 ? (
                   <div className="h-64 flex flex-col items-center justify-center text-center p-6 space-y-3">
-                    <FolderPlus size={44} className="text-zinc-600" />
                     <p className="text-sm font-semibold text-white">
                       {t('smartPlaylists.noPlaylistsYet')}
                     </p>
@@ -682,7 +668,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                     </p>
                     <button
                       onClick={() => setActiveTab('create')}
-                      className="px-4 py-2 rounded-xl bg-theme-10 text-white font-semibold text-xs transition hover:brightness-110 cursor-pointer shadow-md shadow-theme-10/20"
+                      className="px-4 py-2 rounded-xl bg-zinc-200 text-zinc-950 font-semibold text-xs transition hover:bg-white cursor-pointer"
                     >
                       {t('smartPlaylists.createFirst')}
                     </button>
@@ -705,7 +691,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                             <h3 className="text-sm font-bold text-white truncate">
                               {playlist.name}
                             </h3>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-theme-10/15 text-theme-10 border border-theme-10/30">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-zinc-300 border border-white/15">
                               {t('smartPlaylists.tracksBadge', { count: tracks.length })}
                             </span>
                           </div>
@@ -731,7 +717,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                             onClick={() => handlePlayMatching(tracks)}
                             disabled={tracks.length === 0}
                             title={t('smartPlaylists.playNow')}
-                            className="p-2 rounded-lg bg-theme-10 text-white hover:brightness-110 transition cursor-pointer disabled:opacity-40"
+                            className="p-2 rounded-lg bg-zinc-200 text-zinc-950 hover:bg-white transition cursor-pointer disabled:opacity-40"
                           >
                             <Play size={14} className="fill-current" />
                           </button>
@@ -745,7 +731,7 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                           <button
                             onClick={() => handleDeletePlaylist(playlist.id, playlist.name)}
                             title={t('common.delete')}
-                            className="p-2 rounded-lg bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-300 transition cursor-pointer"
+                            className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-400 hover:text-white transition cursor-pointer"
                           >
                             <Trash2 size={14} />
                           </button>
@@ -774,10 +760,9 @@ export const SmartPlaylistModal: React.FC<SmartPlaylistModalProps> = ({
                   <button
                     type="button"
                     onClick={handleSave}
-                    className="flex items-center gap-1.5 bg-theme-10 hover:brightness-110 text-white px-5 py-2 rounded-lg text-xs font-semibold shadow-lg shadow-theme-10/20 transition cursor-pointer"
+                    className="bg-zinc-200 hover:bg-white text-zinc-950 px-5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
                   >
-                    <Save size={13} />
-                    <span>{t('smartPlaylists.savePlaylist')}</span>
+                    {t('smartPlaylists.savePlaylist')}
                   </button>
                 </div>
               </div>

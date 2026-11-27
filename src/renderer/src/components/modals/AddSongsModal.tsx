@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react'
-import { Plus, X, Check, Search } from 'lucide-react'
+import { X, Check, Search } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { AnimatePresence, motion } from 'motion/react'
 import { dialogScale, overlayFade, useMotionReduced } from '../motion'
@@ -115,7 +115,7 @@ export const AddSongsModal: React.FC<AddSongsModalProps> = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t('modals.addSongs.searchPlaceholder')}
                   autoFocus
-                  className="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl pl-9 pr-8 py-2 text-sm text-white focus:outline-none focus:border-theme-10 transition placeholder:text-zinc-500"
+                  className="w-full bg-zinc-950 border border-zinc-700/80 rounded-xl pl-9 pr-8 py-2 text-sm text-white focus:outline-none focus:border-zinc-500 transition placeholder:text-zinc-500"
                 />
                 {searchQuery && (
                   <button
@@ -153,7 +153,6 @@ export const AddSongsModal: React.FC<AddSongsModalProps> = ({
             <div className="flex-1 overflow-y-auto space-y-2 pr-1 mb-4 min-h-[200px]">
               {filteredTracks.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-zinc-500 text-sm">
-                  <Search size={32} className="mb-2 opacity-40" />
                   <span>{t('modals.addSongs.noMatches')}</span>
                 </div>
               ) : (
@@ -165,7 +164,7 @@ export const AddSongsModal: React.FC<AddSongsModalProps> = ({
                       onClick={() => toggleSelect(track.id)}
                       className={`flex items-center justify-between p-3 rounded-xl cursor-pointer border transition ${
                         isSelected
-                          ? 'bg-theme-10/10 border-theme-10/40 text-white'
+                          ? 'bg-white/10 border-white/25 text-white'
                           : 'bg-zinc-950/40 border-zinc-800/60 text-zinc-300 hover:bg-zinc-800/40'
                       }`}
                     >
@@ -178,7 +177,7 @@ export const AddSongsModal: React.FC<AddSongsModalProps> = ({
                       <div
                         className={`w-5 h-5 rounded-md flex items-center justify-center border transition ${
                           isSelected
-                            ? 'bg-theme-10 border-theme-10 text-black'
+                            ? 'bg-zinc-200 border-zinc-200 text-zinc-950'
                             : 'border-zinc-700 bg-zinc-900/60'
                         }`}
                       >
@@ -203,13 +202,13 @@ export const AddSongsModal: React.FC<AddSongsModalProps> = ({
                 type="button"
                 onClick={handleConfirm}
                 disabled={selectedIds.length === 0}
-                className={`px-6 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition ${
+                className={`px-6 py-2 rounded-xl text-sm font-semibold transition ${
                   selectedIds.length > 0
-                    ? 'bg-theme-10 hover:brightness-110 text-white shadow-lg shadow-theme-10/20'
+                    ? 'bg-zinc-200 hover:bg-white text-zinc-950'
                     : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
                 }`}
               >
-                <Plus size={16} /> {t('modals.addSongs.addCount', { count: selectedIds.length })}
+                {t('modals.addSongs.addCount', { count: selectedIds.length })}
               </button>
             </div>
           </motion.div>

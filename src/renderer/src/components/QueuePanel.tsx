@@ -142,7 +142,7 @@ export const QueuePanel: React.FC<QueuePanelProps> = ({
               >
                 {language === 'vi'
                   ? `Hiển thị ${visibleQueue.length} / ${playQueue.length} bài (Bấm để tải thêm)`
-                  : `Showing ${visibleQueue.length} / ${playQueue.length} tracks (Click to load more)`}
+                  : `Showing ${visibleQueue.length} / ${playQueue.length} ${playQueue.length === 1 ? 'track' : 'tracks'} (Click to load more)`}
               </button>
             )}
           </DndContext>

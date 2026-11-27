@@ -1,13 +1,10 @@
 import React, { useState, useMemo, useEffect } from 'react'
 import {
   X,
-  Copy,
   Trash2,
-  Sparkles,
   Play,
   CheckSquare,
   Square,
-  CheckCircle2,
   FolderOpen
 } from 'lucide-react'
 import { useTranslation } from '../../locales'
@@ -155,7 +152,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
     })
     setSelectedPaths(nextSelected)
     showToast(
-      `${t('duplicateFinder.keepHighestQuality')}: ${nextSelected.size} ${t('common.files')}`,
+      `${t('duplicateFinder.keepHighestQuality')}: ${nextSelected.size} ${t('common.files', { count: nextSelected.size })}`,
       'info'
     )
   }
@@ -181,7 +178,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
 
     const pathsToDelete = Array.from(selectedPaths)
     const confirmed = window.confirm(
-      `${t('duplicateFinder.deleteDuplicates') || 'Move selected duplicates to Trash'} (${pathsToDelete.length} files)?`
+      `${t('duplicateFinder.deleteDuplicates') || 'Move selected duplicates to Trash'} (${pathsToDelete.length} ${pathsToDelete.length === 1 ? 'file' : 'files'})?`
     )
     if (!confirmed) return
 
@@ -205,7 +202,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
       await removeTrackKeysFromStores(pathsToDelete)
       setSelectedPaths(new Set())
       showToast(
-        t('toasts.movedToTrash', { title: `${pathsToDelete.length} ${t('common.tracks')}` }),
+        t('toasts.movedToTrash', { title: `${pathsToDelete.length} ${t('common.tracks', { count: pathsToDelete.length })}` }),
         'success'
       )
     } catch (err: any) {
@@ -243,18 +240,13 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
           >
             {/* Header */}
             <div className="p-5 border-b border-zinc-800 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                  <Copy size={20} />
-                </div>
-                <div>
-                  <h2 className="text-base font-bold text-white flex items-center gap-2">
-                    <span>{t('duplicateFinder.duplicateFinder')}</span>
-                    <span className="text-xs font-mono font-normal px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700/60">
-                      {duplicateGroups.length} {t('duplicateFinder.groups')}
-                    </span>
-                  </h2>
-                </div>
+              <div>
+                <h2 className="text-base font-bold text-white flex items-center gap-2">
+                  <span>{t('duplicateFinder.duplicateFinder')}</span>
+                  <span className="text-xs font-mono font-normal px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700/60">
+                    {duplicateGroups.length} {t('duplicateFinder.groups', { count: duplicateGroups.length })}
+                  </span>
+                </h2>
               </div>
 
               <button
@@ -271,12 +263,9 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
                 <button
                   onClick={handleSelectLowerQuality}
                   disabled={duplicateGroups.length === 0}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition cursor-pointer disabled:opacity-40"
+                  className="px-3 py-1.5 rounded-xl font-semibold bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/15 transition cursor-pointer disabled:opacity-40"
                 >
-                  <Sparkles size={14} />
-                  <span>
-                    {t('duplicateFinder.keepHighestQuality') || 'Select Lower Quality Duplicates'}
-                  </span>
+                  {t('duplicateFinder.keepHighestQuality') || 'Select Lower Quality Duplicates'}
                 </button>
 
                 {selectedPaths.size > 0 && (
@@ -291,13 +280,15 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
 
               <div className="text-zinc-400 font-medium">
                 {selectedPaths.size > 0 ? (
-                  <span className="text-amber-400 font-bold">
+                  <span className="text-zinc-200 font-bold">
                     {selectedPaths.size} {t('batchActions.selectedCount')}
                   </span>
                 ) : (
                   <span>
-                    {duplicateGroups.reduce((acc, g) => acc + g.tracks.length, 0)}{' '}
-                    {t('duplicateFinder.totalDuplicates')}
+                    {(() => {
+                      const totalCount = duplicateGroups.reduce((acc, g) => acc + g.tracks.length, 0)
+                      return `${totalCount} ${t('duplicateFinder.totalDuplicates', { count: totalCount })}`
+                    })()}
                   </span>
                 )}
               </div>
@@ -306,8 +297,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
             {/* Body / Groups List */}
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {duplicateGroups.length === 0 ? (
-                <div className="h-64 flex flex-col items-center justify-center text-center p-6 space-y-3">
-                  <CheckCircle2 size={44} className="text-emerald-400 opacity-80" />
+                <div className="h-64 flex flex-col items-center justify-center text-center p-6 space-y-2">
                   <p className="text-sm font-semibold text-white">
                     {t('duplicateFinder.noDuplicatesFound')}
                   </p>
@@ -328,7 +318,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
                         <p className="text-[11px] text-zinc-400">{group.artist}</p>
                       </div>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800/80 text-zinc-400 border border-zinc-700/50">
-                        {group.tracks.length} {t('duplicateFinder.copies')}
+                        {group.tracks.length} {t('duplicateFinder.copies', { count: group.tracks.length })}
                       </span>
                     </div>
 
@@ -346,7 +336,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
                             key={path || idx}
                             className={`px-4 py-2.5 flex items-center justify-between gap-3 transition ${
                               isSelected
-                                ? 'bg-amber-500/10'
+                                ? 'bg-white/10'
                                 : isHighest
                                   ? 'bg-zinc-900/30'
                                   : 'hover:bg-zinc-900/40'
@@ -361,7 +351,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
                                 {isSelected ? (
                                   <CheckSquare
                                     size={16}
-                                    className="text-amber-400 fill-amber-400/20"
+                                    className="text-zinc-200 fill-zinc-200/20"
                                   />
                                 ) : (
                                   <Square size={16} className="text-zinc-600 hover:text-zinc-400" />
@@ -370,7 +360,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
 
                               {/* Highest Quality Badge */}
                               {isHighest ? (
-                                <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold shrink-0">
+                                <span className="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-zinc-200 text-[10px] font-bold shrink-0">
                                   {t('duplicateFinder.highestQuality')}
                                 </span>
                               ) : (
@@ -382,13 +372,9 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
                               {/* Format Badge */}
                               <span
                                 className={`px-2 py-0.5 rounded font-mono font-bold text-[10px] uppercase shrink-0 border ${
-                                  fmtDisplay.isDsd
-                                    ? 'bg-purple-500/15 text-purple-300 border-purple-500/30'
-                                    : fmtDisplay.isHiRes
-                                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-                                      : fmtDisplay.isLossless
-                                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                                        : 'bg-zinc-800 text-zinc-400 border-zinc-700/50'
+                                  fmtDisplay.isDsd || fmtDisplay.isHiRes || fmtDisplay.isLossless
+                                    ? 'bg-white/10 text-zinc-200 border-white/15'
+                                    : 'bg-zinc-800 text-zinc-400 border-zinc-700/50'
                                 }`}
                               >
                                 {fmtDisplay.badgeLabel}
@@ -459,7 +445,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
               <div className="text-xs text-zinc-500">
                 {selectedPaths.size > 0 && (
                   <span>
-                    {selectedPaths.size} {t('common.files')} {t('duplicateFinder.moveToTrash')}
+                    {selectedPaths.size} {t('common.files', { count: selectedPaths.size })} {t('duplicateFinder.moveToTrash')}
                   </span>
                 )}
               </div>
@@ -474,7 +460,7 @@ export const DuplicateFinderModal: React.FC<DuplicateFinderModalProps> = ({
                 <button
                   onClick={handleDeleteSelected}
                   disabled={selectedPaths.size === 0 || isDeleting}
-                  className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold rounded-lg bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/20 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 px-5 py-2 text-xs font-semibold rounded-lg bg-zinc-200 hover:bg-white text-zinc-950 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Trash2 size={13} />
                   <span>

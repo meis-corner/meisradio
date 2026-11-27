@@ -32,7 +32,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return 'en' // Default to English as requested
   })
 
-  // Sync with electron config if available
+  // Sync with Tauri backend config if available
   useEffect(() => {
     if ((window as any).api?.getConfig) {
       ;(window as any).api
@@ -85,13 +85,22 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       if (typeof current !== 'string') return path
 
+      const resolved = current.replace(
+        /\{(\w+)\|([^|{}]+)\|([^|{}]+)\}/g,
+        (_m, key, one, other) => {
+          const raw = params?.[key]
+          if (raw === undefined || raw === null) return other
+          return Number(raw) === 1 ? one : other
+        }
+      )
+
       if (params) {
         return Object.entries(params).reduce((str, [key, val]) => {
           return str.replace(new RegExp(`\\{${key}\\}`, 'g'), String(val))
-        }, current)
+        }, resolved)
       }
 
-      return current
+      return resolved
     },
     [dict]
   )

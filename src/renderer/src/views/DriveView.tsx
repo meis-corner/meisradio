@@ -93,7 +93,7 @@ export function DriveView({
     showToast(
       language === 'vi'
         ? `Đang phát trực tuyến ${driveFiles.length} tệp từ Google Drive...`
-        : `Streaming ${driveFiles.length} files from Google Drive...`,
+        : `Streaming ${driveFiles.length} ${driveFiles.length === 1 ? 'file' : 'files'} from Google Drive...`,
       'success'
     )
   }
@@ -139,7 +139,7 @@ export function DriveView({
       {/* Input box link drive */}
       <div className="bg-theme-60/40 border border-theme-30/70 rounded-xl p-5 mb-8 shadow-sm">
         <label className="block text-sm font-medium text-zinc-300 mb-2">
-          {t('driveView.folderLink')}
+          {t('driveView.enterFolderLink')}
         </label>
         <div className="flex gap-3">
           <input

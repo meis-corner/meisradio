@@ -44,7 +44,8 @@ export const SongsView: React.FC<SongsViewProps> = ({
             {searchQuery ? t('songsView.searchResults') : t('songsView.songList')}
           </h2>
           <span className="text-zinc-500 text-xs sm:text-sm mb-1 whitespace-nowrap hidden sm:inline">
-            {processedLibraryTracks.length} {t('common.songs')}
+            {processedLibraryTracks.length}{' '}
+            {t('common.songs', { count: processedLibraryTracks.length })}
           </span>
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">

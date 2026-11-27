@@ -218,7 +218,7 @@ export const SpectrogramModal: React.FC<SpectrogramModalProps> = React.memo(
         bitDepth?: number
         segmented?: boolean
       }> => {
-        // 1. Thử qua IPC electron bridge trước để lấy buffer + metadata gốc
+        // 1. Thử qua Tauri IPC bridge trước để lấy buffer + metadata gốc
         if (typeof (window as any).api?.readAudioBuffer === 'function') {
           try {
             const res = await (window as any).api.readAudioBuffer(key, cueSegStart, cueSegEnd)
@@ -517,7 +517,7 @@ export const SpectrogramModal: React.FC<SpectrogramModalProps> = React.memo(
                           return (
                             <div className="inline-flex items-center gap-1.5 bg-white/5 px-2.5 py-0.5 rounded-md text-xs font-mono">
                               <span
-                                className={`font-bold uppercase ${isDsd ? 'text-amber-400' : 'text-theme-10'}`}
+                                className="font-bold uppercase text-zinc-200"
                               >
                                 {isDsd
                                   ? getDsdRateLabel(currentTrack.sampleRate || activeSampleRate)
@@ -526,7 +526,7 @@ export const SpectrogramModal: React.FC<SpectrogramModalProps> = React.memo(
                                     : currentTrack.format || 'MP3'}
                               </span>
                               {(isDsd || detectedBitDepth || currentTrack.bitDepth) && (
-                                <span className="text-blue-400 font-bold">
+                                <span className="text-zinc-300 font-bold">
                                   {isDsd
                                     ? '1-BIT'
                                     : `${detectedBitDepth || currentTrack.bitDepth}-BIT`}
@@ -561,7 +561,7 @@ export const SpectrogramModal: React.FC<SpectrogramModalProps> = React.memo(
                 {/* Y-AXIS FREQUENCY LABELS (0Hz to Sample Rate) */}
                 <div className="w-18 bg-zinc-950/90 border-r border-zinc-800 flex flex-col justify-between py-2 text-[11px] text-zinc-400 font-mono text-center z-10 shrink-0">
                   {yTicks.map((label, idx) => (
-                    <span key={idx} className={idx === 0 ? 'text-theme-10 font-bold' : ''}>
+                    <span key={idx} className={idx === 0 ? 'text-white font-bold' : ''}>
                       {label}
                     </span>
                   ))}

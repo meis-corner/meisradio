@@ -75,6 +75,7 @@ import { Sidebar } from './components/Sidebar'
 import { BatchActionBar } from './components/BatchActionBar'
 import { DownloadProgressToast } from './components/TrackListComponents'
 import { DragDropOverlay } from './components/DragDropOverlay'
+import { TauriTitleBarControls } from './components/TauriTitleBarControls'
 import { ContextMenu } from './components/ContextMenu'
 import { CustomDialogModal } from './components/modals/CustomDialogModal'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -1350,7 +1351,7 @@ export default function App() {
       showToast(
         language === 'vi'
           ? `Đã thêm ${newTracks.length} bài hát vào hàng đợi`
-          : `Added ${newTracks.length} tracks to queue`,
+          : `Added ${newTracks.length} ${newTracks.length === 1 ? 'track' : 'tracks'} to queue`,
         'success'
       )
     },
@@ -1806,7 +1807,7 @@ export default function App() {
                 addToQueue(selectedTracks)
                 showToast(
                   t('toasts.addedToQueue', {
-                    title: `${selectedTracks.length} ${t('common.tracks')}`
+                    title: `${selectedTracks.length} ${t('common.tracks', { count: selectedTracks.length })}`
                   }),
                   'success'
                 )
@@ -1834,7 +1835,7 @@ export default function App() {
               const paths = matched.map((trk) => trk.id || trk.filePath).filter(Boolean) as string[]
               if (paths.length === 0) return
               const confirmed = window.confirm(
-                `${t('batchActions.deleteSelected') || 'Xóa các bài đã chọn'} (${paths.length} ${t('common.tracks') || 'bài'})?`
+                `${t('batchActions.deleteSelected') || 'Xóa các bài đã chọn'} (${paths.length} ${t('common.tracks', { count: paths.length }) || 'bài'})?`
               )
               if (!confirmed) return
               if (window.api?.deleteTrack) {
@@ -1842,7 +1843,9 @@ export default function App() {
                   await window.api.deleteTrack(paths, false)
                 } catch {}
                 showToast(
-                  t('toasts.movedToTrash', { title: `${paths.length} ${t('common.tracks')}` }),
+                  t('toasts.movedToTrash', {
+                    title: `${paths.length} ${t('common.tracks', { count: paths.length })}`
+                  }),
                   'info'
                 )
                 clearSelectedTracks()
@@ -1866,7 +1869,7 @@ export default function App() {
                     } catch {}
                     showToast(
                       t('toasts.movedToTrash', {
-                        title: `${trackPaths.length} ${t('common.tracks')}`
+                        title: `${trackPaths.length} ${t('common.tracks', { count: trackPaths.length })}`
                       }),
                       'info'
                     )
@@ -2033,8 +2036,9 @@ export default function App() {
           <div
             className="w-full h-8 flex-shrink-0 z-[100] flex items-center px-3 gap-2"
             style={{ WebkitAppRegion: 'drag' } as any}
+            data-tauri-drag-region
           >
-            <div className="flex items-center gap-2 text-zinc-400 text-sm font-semibold opacity-70">
+            <div className="flex items-center gap-2 text-zinc-400 text-sm font-semibold opacity-70 pointer-events-none">
               <svg
                 width="16"
                 height="16"
@@ -2055,6 +2059,7 @@ export default function App() {
                 Mei&apos;s Radio
               </span>
             </div>
+            <TauriTitleBarControls />
           </div>
 
           {/* MAIN SHELL (relative: offset parent for the exiting fullscreen-lyrics ghost) */}

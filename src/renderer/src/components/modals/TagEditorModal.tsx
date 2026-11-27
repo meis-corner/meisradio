@@ -1,6 +1,6 @@
 import React, { useMemo, useEffect, useCallback } from 'react'
 import { motion } from 'motion/react'
-import { Image as ImageIcon, Music, Disc, Layers, Calendar, Hash, FileText } from 'lucide-react'
+import { Image as ImageIcon } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { splitArtistString } from '../../utils/textUtils'
 import { formatImageSource } from '../../utils/urlUtils'
@@ -84,10 +84,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
       >
         {/* Header */}
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-zinc-800 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <Music className="text-theme-10" size={20} />
-            <h2 className="text-lg font-bold text-white">{t('modals.tagEditor.title')}</h2>
-          </div>
+          <h2 className="text-lg font-bold text-white">{t('modals.tagEditor.title')}</h2>
         </div>
 
         {/* Scrollable Form Body */}
@@ -115,7 +112,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
               <button
                 type="button"
                 onClick={onSelectImage}
-                className="text-xs font-semibold text-theme-10 hover:text-white bg-theme-10/15 hover:bg-theme-10/30 border border-theme-10/30 px-3.5 py-1.5 rounded-lg transition cursor-pointer"
+                className="text-xs font-semibold text-zinc-200 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 px-3.5 py-1.5 rounded-lg transition cursor-pointer"
               >
                 {t('modals.tagEditor.chooseCover')}
               </button>
@@ -132,7 +129,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                   type="text"
                   value={tags?.title || ''}
                   onChange={(e) => setTags({ ...tags, title: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10"
+                  className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500"
                   placeholder={t('modals.tagEditor.placeholderTitle')}
                 />
               </div>
@@ -151,7 +148,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                   type="text"
                   value={tags?.artist || ''}
                   onChange={(e) => setTags({ ...tags, artist: e.target.value })}
-                  className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10"
+                  className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500"
                   placeholder={t('modals.tagEditor.placeholderArtist')}
                 />
                 {detectedArtists.length > 1 && (
@@ -162,7 +159,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                     {detectedArtists.map((art, idx) => (
                       <span
                         key={idx}
-                        className="px-2 py-0.5 rounded-full bg-theme-10/15 border border-theme-10/30 text-theme-10 text-[10px] font-medium shadow-sm"
+                        className="px-2 py-0.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-[10px] font-medium shadow-sm"
                       >
                         {art}
                       </span>
@@ -174,21 +171,19 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
               {/* Album & Album Artist Grid */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-zinc-400 font-medium mb-1 block flex items-center gap-1">
-                    <Disc size={12} className="text-zinc-500" />
+                  <label className="text-zinc-400 font-medium mb-1 block">
                     <span>{t('modals.tagEditor.album')}</span>
                   </label>
                   <input
                     type="text"
                     value={tags?.album || ''}
                     onChange={(e) => setTags({ ...tags, album: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10"
+                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500"
                     placeholder={t('modals.tagEditor.placeholderAlbum')}
                   />
                 </div>
                 <div>
-                  <label className="text-zinc-400 font-medium mb-1 block flex items-center gap-1">
-                    <Layers size={12} className="text-zinc-500" />
+                  <label className="text-zinc-400 font-medium mb-1 block">
                     <span>{t('modals.tagEditor.albumArtist') || 'Album Artist'}</span>
                   </label>
                   <input
@@ -197,7 +192,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                       tags?.albumArtist !== undefined ? tags.albumArtist : track?.albumArtist || ''
                     }
                     onChange={(e) => setTags({ ...tags, albumArtist: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10"
+                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500"
                     placeholder="e.g. Various Artists"
                   />
                 </div>
@@ -213,13 +208,12 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                     type="text"
                     value={tags?.genre || ''}
                     onChange={(e) => setTags({ ...tags, genre: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10"
+                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500"
                     placeholder="Pop, Rock, Classical, Jazz..."
                   />
                 </div>
                 <div>
-                  <label className="text-zinc-400 font-medium mb-1 block flex items-center gap-1">
-                    <Calendar size={12} className="text-zinc-500" />
+                  <label className="text-zinc-400 font-medium mb-1 block">
                     <span>{t('modals.tagEditor.releaseYear') || 'Release Year'}</span>
                   </label>
                   <input
@@ -232,7 +226,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                           : ''
                     }
                     onChange={(e) => setTags({ ...tags, year: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10"
+                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500"
                     placeholder="YYYY (e.g. 2024)"
                   />
                 </div>
@@ -241,8 +235,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
               {/* Track Number & Disc Number Grid */}
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="text-zinc-400 font-medium mb-1 block flex items-center gap-1">
-                    <Hash size={12} className="text-zinc-500" />
+                  <label className="text-zinc-400 font-medium mb-1 block">
                     <span>{t('modals.tagEditor.trackNumber') || 'Track Number'}</span>
                   </label>
                   <input
@@ -253,13 +246,12 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                         : (track?.trackNumber ?? track?.trackNo ?? '')
                     }
                     onChange={(e) => setTags({ ...tags, trackNumber: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500 font-mono"
                     placeholder="1, 01, 1/12..."
                   />
                 </div>
                 <div>
-                  <label className="text-zinc-400 font-medium mb-1 block flex items-center gap-1">
-                    <Disc size={12} className="text-zinc-500" />
+                  <label className="text-zinc-400 font-medium mb-1 block">
                     <span>{t('modals.tagEditor.discNumber') || 'Disc Number'}</span>
                   </label>
                   <input
@@ -270,7 +262,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
                         : (track?.discNumber ?? track?.diskNumber ?? '')
                     }
                     onChange={(e) => setTags({ ...tags, discNumber: e.target.value })}
-                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-theme-10 font-mono"
+                    className="w-full bg-zinc-950 border border-zinc-700/70 rounded-lg p-2 text-white focus:outline-none focus:border-zinc-500 font-mono"
                     placeholder="1, 1/2..."
                   />
                 </div>
@@ -281,8 +273,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
           {/* Lyrics Editor */}
           <div className="text-xs pt-2">
             <div className="flex justify-between items-center mb-1">
-              <label className="text-zinc-400 font-medium flex items-center gap-1">
-                <FileText size={12} className="text-zinc-500" />
+              <label className="text-zinc-400 font-medium">
                 <span>{t('modals.tagEditor.lyrics')}</span>
               </label>
               <span className="text-[10px] text-zinc-500 font-mono">
@@ -292,7 +283,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
             <textarea
               value={tags?.lyrics || ''}
               onChange={(e) => setTags({ ...tags, lyrics: e.target.value })}
-              className="w-full h-28 bg-zinc-950 border border-zinc-700/70 rounded-lg p-2.5 text-white font-mono text-xs focus:outline-none focus:border-theme-10 resize-none leading-relaxed"
+              className="w-full h-28 bg-zinc-950 border border-zinc-700/70 rounded-lg p-2.5 text-white font-mono text-xs focus:outline-none focus:border-zinc-500 resize-none leading-relaxed"
               placeholder={t('modals.tagEditor.lyricsPlaceholder')}
             />
           </div>
@@ -311,7 +302,7 @@ export const TagEditorModal: React.FC<TagEditorModalProps> = ({
             <button
               type="button"
               onClick={onSave}
-              className="bg-theme-10 hover:brightness-110 text-white px-6 py-2 rounded-lg text-xs font-semibold shadow-lg shadow-theme-10/20 transition cursor-pointer"
+              className="bg-zinc-700 hover:bg-zinc-600 text-white px-6 py-2 rounded-lg text-xs font-semibold transition cursor-pointer"
             >
               {t('modals.tagEditor.saveDirect')}
             </button>

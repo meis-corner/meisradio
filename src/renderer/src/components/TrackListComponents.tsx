@@ -104,25 +104,25 @@ export const AudioFormatBadge = React.memo(
       const dsdRate = getDsdRateLabel(track.sampleRate)
       if (variant === 'grid') {
         return (
-          <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/90 text-amber-950 uppercase shadow-sm">
+          <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-black/75 text-zinc-200 border border-white/15 uppercase shadow-sm">
             {dsdRate}
           </span>
         )
       }
       if (variant === 'compact') {
         return (
-          <span className="px-1.5 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase font-bold whitespace-nowrap">
+          <span className="px-1.5 py-0.5 rounded text-[10px] bg-zinc-800/90 text-zinc-200 border border-zinc-600/60 uppercase font-bold whitespace-nowrap">
             {dsdRate}
           </span>
         )
       }
       return (
         <span
-          className="px-2.5 py-0.5 bg-amber-500/15 border border-amber-500/30 rounded text-xs text-amber-300 font-semibold tracking-wide whitespace-nowrap inline-flex items-center gap-1 shadow-sm"
+          className="px-2.5 py-0.5 bg-zinc-800/80 border border-zinc-600/60 rounded text-xs text-zinc-200 font-semibold tracking-wide whitespace-nowrap inline-flex items-center gap-1 shadow-sm"
           title={`Direct Stream Digital 1-bit • ${formatAudioSampleRate(track.sampleRate) || '2.82 MHz'}`}
         >
           <span>{dsdRate}</span>
-          <span className="text-[10px] text-amber-400/80 font-normal">1-BIT</span>
+          <span className="text-[10px] text-zinc-400 font-normal">1-BIT</span>
         </span>
       )
     }
@@ -232,8 +232,8 @@ export const TrackRow = React.memo(
                 className="w-full h-full"
               />
               {track.isCloud && (
-                <div className="absolute top-0 right-0 bg-theme-10/80 p-0.5 rounded-bl-md z-10">
-                  <Cloud size={10} className="text-white" />
+                <div className="absolute top-0 right-0 bg-zinc-900/85 border-b border-l border-white/15 p-0.5 rounded-bl-md z-10">
+                  <Cloud size={10} className="text-zinc-200" />
                 </div>
               )}
             </div>
@@ -560,7 +560,7 @@ export const PlaylistItemCard = React.memo(
               {pl.name}
             </h3>
             <p className="text-xs text-zinc-500 mt-0.5">
-              {pl.tracks?.length || 0} {t('common.songs')}
+              {pl.tracks?.length || 0} {t('common.songs', { count: pl.tracks?.length || 0 })}
             </p>
           </div>
           <button
@@ -633,7 +633,7 @@ export const PlaylistItemRow = React.memo(
         </div>
         <div className="col-span-2 text-center">
           <span className="px-2.5 py-1 rounded-full bg-theme-30/60 text-xs font-semibold text-zinc-300">
-            {pl.tracks?.length || 0} {t('common.songs')}
+            {pl.tracks?.length || 0} {t('common.songs', { count: pl.tracks?.length || 0 })}
           </span>
         </div>
         <div className="col-span-2 flex items-center justify-end gap-2">
@@ -704,7 +704,7 @@ export const PlaylistItemCompact = React.memo(
         </div>
         <div className="flex items-center gap-4 shrink-0">
           <span className="text-xs text-zinc-400 font-mono">
-            {pl.tracks?.length || 0} {t('common.songs')}
+            {pl.tracks?.length || 0} {t('common.songs', { count: pl.tracks?.length || 0 })}
           </span>
           <button
             onClick={(e) => {
@@ -828,7 +828,8 @@ export const DownloadProgressToast: React.FC<{ t: (key: string, params?: any) =>
             {Math.round((downloadProgress.current / downloadProgress.total) * 100)}%
           </span>
           <span className="text-zinc-500">
-            {downloadProgress.current} / {downloadProgress.total} {t('common.files')}
+            {downloadProgress.current} / {downloadProgress.total}{' '}
+            {t('common.files', { count: downloadProgress.total })}
           </span>
         </div>
       </div>

@@ -45,7 +45,7 @@ export const PlaylistRenameModal: React.FC<PlaylistRenameModalProps> = ({
               type="text"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              className="w-full bg-zinc-950 border border-zinc-700 rounded p-3 text-sm text-white mb-6 focus:outline-none focus:border-theme-10"
+              className="w-full bg-zinc-950 border border-zinc-700 rounded p-3 text-sm text-white mb-6 focus:outline-none focus:border-zinc-500"
               placeholder={t('modals.renamePlaylist.placeholder')}
               autoFocus
             />
@@ -58,7 +58,7 @@ export const PlaylistRenameModal: React.FC<PlaylistRenameModalProps> = ({
               </button>
               <button
                 onClick={onSubmit}
-                className="bg-theme-10 hover:bg-theme-10 text-white px-6 py-2 rounded-lg font-medium transition"
+                className="bg-zinc-200 hover:bg-white text-zinc-950 px-6 py-2 rounded-lg font-medium transition"
               >
                 {t('modals.renamePlaylist.save')}
               </button>

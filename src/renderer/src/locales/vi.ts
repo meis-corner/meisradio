@@ -192,8 +192,8 @@ export const vi: TranslationDictionary = {
     emptyTitle: 'Chưa có dữ liệu thư mục Google Drive',
     emptyDesc:
       'Dán đường dẫn thư mục công khai ở ô phía trên và bấm "Quét dữ liệu" để khám phá danh sách nhạc.',
-    foundResults: 'Đã tìm thấy',
-    foundAudioFiles: 'tệp âm thanh hợp lệ trong thư mục Google Drive.',
+    foundResults: 'Đã tìm thấy {count} kết quả cho "{query}"',
+    foundAudioFiles: 'Đã tìm thấy {count} tệp âm thanh hợp lệ trong thư mục Google Drive.',
     streamAll: 'Phát toàn bộ danh sách trực tuyến',
     downloadLossless: 'Tải toàn bộ Album chất lượng gốc',
     processing: 'Đang xử lý...',

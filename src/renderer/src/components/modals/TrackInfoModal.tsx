@@ -2,25 +2,11 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { motion } from 'motion/react'
 import {
   X,
-  Info,
-  Music,
-  Disc3,
-  Clock,
-  Calendar,
-  FileText,
-  HardDrive,
   FolderOpen,
   Edit3,
   Play,
   Copy,
   Check,
-  Waves,
-  Cpu,
-  Sparkles,
-  Mic2,
-  Tag,
-  Layers,
-  ShieldCheck,
   Loader2
 } from 'lucide-react'
 import { useTranslation } from '../../locales'
@@ -287,21 +273,16 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/90">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-theme-10/15 text-theme-10 border border-theme-10/20 shadow-inner">
-              <Info size={20} />
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                {t('modals.trackInfo.title')}
+                {loading && <Loader2 size={13} className="animate-spin text-zinc-400" />}
+              </h2>
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
-                  {t('modals.trackInfo.title')}
-                  {loading && <Loader2 size={13} className="animate-spin text-theme-10" />}
-                </h2>
-              </div>
-              <p className="text-xs text-zinc-400 mt-0.5 truncate max-w-[420px]">
-                {merged.title} • {merged.artist}
-              </p>
-            </div>
+            <p className="text-xs text-zinc-400 mt-0.5 truncate max-w-[420px]">
+              {merged.title} • {merged.artist}
+            </p>
           </div>
           <button
             onClick={handleClose}
@@ -313,12 +294,12 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
         </div>
 
         {/* Hero Section */}
-        <div className="p-6 bg-gradient-to-b from-zinc-900 via-zinc-900/60 to-zinc-950/80 border-b border-zinc-800/80 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+        <div className="p-6 bg-zinc-900/60 border-b border-zinc-800/80 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
           {/* Cover Art */}
           <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800 shrink-0 shadow-2xl relative group">
             <DynamicCoverArt track={track} tier="lg" className="w-full h-full object-cover" />
             {merged.isDsd && (
-              <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/90 text-amber-950 uppercase shadow">
+              <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded text-[9px] font-bold bg-black/75 text-zinc-200 border border-white/15 uppercase shadow">
                 {formatDisplay.dsdRateLabel}
               </div>
             )}
@@ -334,7 +315,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
                 {merged.title}
               </h3>
               <p
-                className="text-sm font-semibold text-theme-10 mt-1 truncate"
+                className="text-sm font-semibold text-zinc-300 mt-1 truncate"
                 title={merged.artist}
               >
                 {merged.artist}
@@ -346,26 +327,22 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
             {/* Quick Metrics Bar */}
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-4 pt-3 border-t border-zinc-800/60 text-xs">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300">
-                <Clock size={13} className="text-zinc-500" />
+              <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300">
                 <span className="font-mono">{formatDuration(merged.duration)}</span>
               </span>
 
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300 font-mono uppercase">
-                <Music size={13} className="text-zinc-500" />
+              <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300 font-mono uppercase">
                 <span>{merged.format}</span>
               </span>
 
               {merged.year && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300">
-                  <Calendar size={13} className="text-zinc-500" />
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300">
                   <span>{merged.year}</span>
                 </span>
               )}
 
               {merged.trackNo && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300 font-mono">
-                  <Tag size={13} className="text-zinc-500" />
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300 font-mono">
                   <span>
                     #{merged.trackNo}
                     {merged.trackOf ? `/${merged.trackOf}` : ''}
@@ -374,8 +351,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
               )}
 
               {merged.genre && merged.genre !== 'Unknown' && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300 truncate max-w-[150px]">
-                  <Disc3 size={13} className="text-zinc-500" />
+                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-950/80 border border-zinc-800 text-zinc-300 truncate max-w-[150px]">
                   <span className="truncate">{merged.genre}</span>
                 </span>
               )}
@@ -389,11 +365,10 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
             onClick={() => setActiveTab('overview')}
             className={`pb-3 px-3 border-b-2 transition flex items-center gap-2 cursor-pointer ${
               activeTab === 'overview'
-                ? 'border-theme-10 text-theme-10'
+                ? 'border-white text-white'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
-            <Layers size={14} />
             <span>{t('modals.trackInfo.tabOverview')}</span>
           </button>
 
@@ -401,11 +376,10 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
             onClick={() => setActiveTab('audio')}
             className={`pb-3 px-3 border-b-2 transition flex items-center gap-2 cursor-pointer ${
               activeTab === 'audio'
-                ? 'border-theme-10 text-theme-10'
+                ? 'border-white text-white'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
-            <Waves size={14} />
             <span>{t('modals.trackInfo.tabAudioSpecs')}</span>
           </button>
 
@@ -413,13 +387,12 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
             onClick={() => setActiveTab('lyrics')}
             className={`pb-3 px-3 border-b-2 transition flex items-center gap-2 cursor-pointer ${
               activeTab === 'lyrics'
-                ? 'border-theme-10 text-theme-10'
+                ? 'border-white text-white'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
-            <Mic2 size={14} />
             <span>{t('modals.trackInfo.tabLyrics')}</span>
-            {Boolean(merged.lyrics) && <span className="w-1.5 h-1.5 rounded-full bg-theme-10" />}
+            {Boolean(merged.lyrics) && <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />}
           </button>
         </div>
 
@@ -430,8 +403,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
             <div className="space-y-6 animate-fade-in">
               {/* File Storage Details */}
               <div>
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                  <HardDrive size={14} className="text-theme-10" />
+                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">
                   {t('modals.trackInfo.fileDetails')}
                 </h4>
                 <div className="bg-zinc-950/70 border border-zinc-800/80 rounded-2xl p-4 divide-y divide-zinc-800/60 text-xs">
@@ -453,7 +425,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
                         title={t('modals.trackInfo.copyPath')}
                       >
                         {copiedPath ? (
-                          <Check size={12} className="text-emerald-400" />
+                          <Check size={12} className="text-white" />
                         ) : (
                           <Copy size={12} />
                         )}
@@ -512,8 +484,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
               {/* General Track Information */}
               <div>
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                  <FileText size={14} className="text-theme-10" />
+                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3">
                   {t('modals.trackInfo.generalDetails')}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -605,8 +576,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
                 {/* Format / Container */}
                 <div className="bg-zinc-950/70 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-1.5 text-zinc-500 text-[11px] font-medium mb-1.5">
-                    <Music size={13} className="text-theme-10" />
+                  <div className="text-zinc-500 text-[11px] font-medium mb-1.5">
                     <span>{t('modals.trackInfo.format')}</span>
                   </div>
                   <p className="text-xl font-black text-white font-mono uppercase">
@@ -619,8 +589,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
                 {/* Sample Rate */}
                 <div className="bg-zinc-950/70 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-1.5 text-zinc-500 text-[11px] font-medium mb-1.5">
-                    <Waves size={13} className="text-amber-400" />
+                  <div className="text-zinc-500 text-[11px] font-medium mb-1.5">
                     <span>{t('modals.trackInfo.sampleRate')}</span>
                   </div>
                   <p className="text-xl font-black text-white font-mono">
@@ -637,8 +606,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
                 {/* Bit Depth */}
                 <div className="bg-zinc-950/70 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-1.5 text-zinc-500 text-[11px] font-medium mb-1.5">
-                    <Cpu size={13} className="text-emerald-400" />
+                  <div className="text-zinc-500 text-[11px] font-medium mb-1.5">
                     <span>{t('modals.trackInfo.bitDepth')}</span>
                   </div>
                   <p className="text-xl font-black text-white font-mono">
@@ -655,8 +623,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
                 {/* Bitrate */}
                 <div className="bg-zinc-950/70 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-1.5 text-zinc-500 text-[11px] font-medium mb-1.5">
-                    <Sparkles size={13} className="text-purple-400" />
+                  <div className="text-zinc-500 text-[11px] font-medium mb-1.5">
                     <span>{t('modals.trackInfo.bitrate')}</span>
                   </div>
                   <p className="text-xl font-black text-white font-mono">
@@ -669,8 +636,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
                 {/* Channels */}
                 <div className="bg-zinc-950/70 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-1.5 text-zinc-500 text-[11px] font-medium mb-1.5">
-                    <Disc3 size={13} className="text-blue-400" />
+                  <div className="text-zinc-500 text-[11px] font-medium mb-1.5">
                     <span>{t('modals.trackInfo.channels')}</span>
                   </div>
                   <p className="text-xl font-black text-white font-mono">
@@ -683,8 +649,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
 
                 {/* Quality Tier */}
                 <div className="bg-zinc-950/70 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-1.5 text-zinc-500 text-[11px] font-medium mb-1.5">
-                    <ShieldCheck size={13} className="text-emerald-400" />
+                  <div className="text-zinc-500 text-[11px] font-medium mb-1.5">
                     <span>{t('modals.trackInfo.quality')}</span>
                   </div>
                   <p className="text-lg font-black text-white truncate">
@@ -706,8 +671,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
           {activeTab === 'lyrics' && (
             <div className="space-y-4 animate-fade-in h-full flex flex-col">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-2">
-                  <Mic2 size={14} className="text-theme-10" />
+                <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
                   {t('modals.trackInfo.lyricsTitle')}
                 </span>
                 {Boolean(merged.lyrics) && (
@@ -716,7 +680,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white text-xs font-semibold transition cursor-pointer"
                   >
                     {copiedLyrics ? (
-                      <Check size={13} className="text-emerald-400" />
+                      <Check size={13} className="text-white" />
                     ) : (
                       <Copy size={13} />
                     )}
@@ -733,7 +697,6 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center p-8 bg-zinc-950/40 border border-zinc-800/60 rounded-2xl text-center">
-                  <Mic2 size={32} className="text-zinc-600 mb-2" />
                   <p className="text-sm font-semibold text-zinc-400">
                     {t('modals.trackInfo.noLyrics')}
                   </p>
@@ -756,7 +719,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
               className="w-9 h-9 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-white transition flex items-center justify-center cursor-pointer shadow-sm"
               title={copiedInfo ? t('common.copied') : t('modals.trackInfo.copyInfo')}
             >
-              {copiedInfo ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
+              {copiedInfo ? <Check size={16} className="text-white" /> : <Copy size={16} />}
             </button>
           </div>
 
@@ -784,7 +747,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
                     onClose()
                     onEditTags(track)
                   }}
-                  className="w-9 h-9 rounded-xl bg-theme-10/15 hover:bg-theme-10/25 border border-theme-10/30 text-theme-10 hover:text-white transition flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition flex items-center justify-center cursor-pointer"
                   title={t('modals.trackInfo.editTags')}
                 >
                   <Edit3 size={16} />
@@ -799,7 +762,7 @@ export const TrackInfoModal: React.FC<TrackInfoModalProps> = ({
                     onPlayTrack(track)
                     onClose()
                   }}
-                  className="w-9 h-9 rounded-xl bg-theme-10 hover:bg-theme-10/90 text-white font-semibold transition shadow-lg shadow-theme-10/20 flex items-center justify-center cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-white font-semibold transition flex items-center justify-center cursor-pointer"
                   title={t('modals.trackInfo.playTrack')}
                 >
                   <Play size={16} className="ml-0.5" />

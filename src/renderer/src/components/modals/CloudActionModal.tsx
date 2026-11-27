@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { Wifi, Download } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { AnimatePresence, motion } from 'motion/react'
 import { dialogScale, overlayFade, useMotionReduced } from '../motion'
@@ -48,21 +47,19 @@ export const CloudActionModal: React.FC<CloudActionModalProps> = ({
             <div className="space-y-3">
               <button
                 onClick={() => onAction('stream')}
-                className="w-full flex items-center justify-center gap-3 bg-theme-10/10 text-theme-10 hover:bg-theme-10/20 py-3 rounded-lg font-medium transition"
+                className="w-full flex items-center justify-center bg-white/10 text-zinc-200 hover:bg-white/15 py-3 rounded-lg font-medium transition"
               >
-                <Wifi size={18} /> {t('modals.cloudAction.streamDirect')}
+                {t('modals.cloudAction.streamDirect')}
               </button>
               <button
                 onClick={() => onAction('download')}
                 disabled={isDownloading}
-                className="w-full flex items-center justify-center gap-3 bg-zinc-800 text-white hover:bg-zinc-700 py-3 rounded-lg font-medium transition disabled:opacity-50"
+                className="w-full flex items-center justify-center bg-zinc-800 text-white hover:bg-zinc-700 py-3 rounded-lg font-medium transition disabled:opacity-50"
               >
                 {isDownloading ? (
                   <span className="animate-pulse">{t('modals.cloudAction.downloading')}</span>
                 ) : (
-                  <>
-                    <Download size={18} /> {t('modals.cloudAction.downloadDirect')}
-                  </>
+                  t('modals.cloudAction.downloadDirect')
                 )}
               </button>
               <button

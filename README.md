@@ -5,30 +5,31 @@
 </p>
 
 <p align="center">
-  <strong>A modern, audiophile-grade desktop music player blending Spotify-like visual elegance with bit-perfect audio precision and lightweight resource management.</strong>
+  <strong>A modern, audiophile-grade desktop music player blending refined visual elegance with bit-perfect audio precision and ultra-low native Rust resource usage.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20(x64)-blue?style=flat-square&logo=windows" alt="Platform" />
-  <img src="https://img.shields.io/badge/Electron-39-47848F?style=flat-square&logo=electron" alt="Electron" />
+  <img src="https://img.shields.io/badge/Tauri-2-FFC131?style=flat-square&logo=tauri" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/Rust-2021-000000?style=flat-square&logo=rust" alt="Rust" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Audio-BASS%20Native%20C--FFI-orange?style=flat-square" alt="Audio Engine" />
-  <img src="https://img.shields.io/badge/Storage-Embedded%20SQLite3-003B57?style=flat-square&logo=sqlite" alt="SQLite" />
+  <img src="https://img.shields.io/badge/Audio-BASS%20Native%20FFI-orange?style=flat-square" alt="Audio Engine" />
+  <img src="https://img.shields.io/badge/Storage-SQLite%20WAL%20(rusqlite)-003B57?style=flat-square&logo=sqlite" alt="SQLite" />
 </p>
 
 ---
 
 ## Overview
 
-**Mei's Radio** (`meisradio`) is a next-generation desktop media player engineered for music enthusiasts and audiophiles alike.
+**Mei's Radio** (`meisradio`) is a native desktop media player built on **Tauri v2 + Rust** and **React 19 + WebView2**, engineered for music enthusiasts and audiophiles.
 
 Most modern desktop music players force a compromise:
 
-- **Commercial streaming apps** (Spotify, Apple Music, YouTube Music) deliver sleek visuals and synchronized lyrics, but suffer from high memory consumption, poor local file support, and an inability to bypass Windows Audio Mixer resampling.
-- **Traditional audiophile players** (Foobar2000, AIMP, MusicBee) offer bit-perfect playback and low latency, but often have complex, dated user interfaces, minimal streaming integration, and lack modern convenience features.
+- **Commercial streaming apps** deliver sleek visuals and synchronized lyrics, but suffer from high memory consumption, limited local library support, and Windows Audio Mixer resampling.
+- **Traditional audiophile players** offer bit-perfect playback and low latency, but often have dated user interfaces and minimal streaming integration.
 
-**Mei's Radio** eliminates this divide: it pairs a **refined, responsive dark-mode interface** with a **dual-engine audio pipeline** featuring Bit-Perfect hardware access (WASAPI Exclusive & ASIO Native DSD), native C-FFI performance, in-memory image streaming, and unified search across local files, YouTube Music, SoundCloud, and the Soulseek P2P network.
+**Mei's Radio** eliminates this divide: it pairs a **refined, responsive dark-mode WebView2 interface** with a **native Rust backend** (`src-tauri/`) featuring Bit-Perfect hardware access (WASAPI Exclusive & ASIO Native DSD via `libloading` FFI), an embedded Axum HTTP streaming & cover-art server, SQLite WAL storage (`rusqlite`), and unified search across local libraries, YouTube Music, SoundCloud, Google Drive, and the Soulseek P2P network.
 
 ---
 
@@ -38,17 +39,17 @@ Most modern desktop music players force a compromise:
 
 Mei's Radio provides two independent, high-fidelity playback pipelines:
 
-- **Audiophile Bit-Perfect BASS Engine (via Koffi C-FFI):**
-  - **WASAPI Exclusive Mode:** Bypasses the Windows Audio Engine mixer entirely to deliver bit-accurate PCM audio directly to your DAC.
-  - **ASIO & Native 1-bit DSD:** Direct hardware streaming via ASIO with full support for Native 1-bit DSD (`.dsf`, `.dff` from DSD64 up to DSD512) using `BASS_DSD_RAW`, with automatic DoP (DSD over PCM) fallback.
-  - **C-Level Stream Linking:** Audio channels are linked directly at machine code level (`BASS_ASIO_ChannelEnableBASS`), freeing the V8 JavaScript runtime from sample handling and eliminating buffer underruns.
-  - **Gapless Playback:** Seamless track transitions with intelligent background preloading.
-  - **CUE Sheet & CD-DA RAW PCM (`.bin`) Support:** Decodes virtual tracks from CUE sheets with zero disk extractions using dynamic RIFF header synthesis in RAM (`BASS_StreamCreateFileUser`).
+- **Audiophile Bit-Perfect BASS Engine (via Rust `libloading` FFI):**
+  - **WASAPI Exclusive Mode:** Bypasses the Windows Audio Engine mixer entirely (`WASAPIPROC_BASS = -1`) to deliver bit-accurate PCM audio directly to your DAC, with automatic Shared fallback.
+  - **ASIO & Native 1-bit DSD:** Direct hardware streaming via ASIO with 4-tier negotiation (Native 1-bit DSD `.dsf`/`.dff` up to DSD512 via `BASS_DSD_RAW` → DoP → PCM → WASAPI fallback).
+  - **Direct C-Level Stream Linking:** Audio channels are linked directly at native level (`BASS_ASIO_ChannelEnableBASS`), keeping sample transport off the UI thread.
+  - **Gapless Playback:** Seamless track transitions with background preloading and epoch-safe stream cleanup.
+  - **CUE Sheet & CD-DA RAW PCM (`.bin`) Support:** Decodes virtual tracks from CUE sheets (UTF-8, UTF-16, Shift-JIS, Windows-1252) with zero disk extraction using in-memory `BASS_StreamCreateFileUser` callbacks and synthetic 44-byte RIFF/WAV headers.
 - **Standard Web Audio Engine:**
-  - **Parametric Equalizer:** Real-time multi-band biquad filter chain with customizable frequency, gain, and Q-factor.
-  - **AutoEQ & Peace EQ Presets:** Built-in headphone correction curves from the AutoEQ project, with support for custom configuration import/export.
+  - **10-Band Parametric Equalizer:** Real-time biquad filter chain with customizable frequency, gain, and Q-factor.
+  - **AutoEQ & Peace EQ Presets:** Built-in headphone correction curves from the AutoEQ project, with import/export support.
   - **Anti-Clipping Protection:** Integrated `DynamicsCompressorNode` to prevent digital distortion when boosting frequencies.
-  - **Perceptual Volume Curve:** Quadratic taper curve ($G = x^2$, Stevens' Power Law) simulating logarithmic audio potentiometers for smooth, natural volume adjustments.
+  - **Perceptual Volume Curve:** Quadratic taper curve ($G = x^2$) for smooth, natural volume control.
 
 ---
 
@@ -58,129 +59,92 @@ Mei's Radio provides two independent, high-fidelity playback pipelines:
   - Lossless & Hi-Res: FLAC (up to 24-bit/192kHz), WAV, ALAC, AIFF, APE.
   - DSD Native: DSF, DFF (DSD64, DSD128, DSD256, DSD512).
   - Lossy: MP3, M4A/AAC, OGG Vorbis, OPUS, WMA.
-  - Disc Images & Sheets: CUE sheets, BIN raw PCM audio.
+  - Disc Images & Sheets: `.cue` sheets, `.bin` raw PCM audio.
 - **Online Music Streaming:**
-  - **YouTube Music:** Direct streaming and search via YouTube Music API / InnerTube.
-  - **SoundCloud:** Trending charts and genre exploration powered by SoundCloud API v2.
+  - **YouTube Music:** Search, home dashboard, up-next radio, and streaming via InnerTube + `yt-dlp.exe`, with WebView2 OAuth login support.
+  - **SoundCloud:** Trending charts, genre exploration, and progressive/HLS streaming via SoundCloud API v2 + `ffmpeg.exe`.
 - **Music Download Engines:**
-  - **Soulseek Lossless P2P:** Integrated Soulseek network client (`slsk-client`) for searching and downloading high-bitrate and lossless tracks directly from peers, complete with queue management and slot prioritization.
-  - **YouTube & SoundCloud Downloader:** High-quality offline extraction powered by `yt-dlp`.
-  - **Google Drive Cloud Sync:** Download music directly from your Google Drive using an API key.
+  - **Soulseek Lossless P2P:** Native async Rust TCP client (`tokio`) for searching and downloading lossless tracks directly from peers with queue management and slot control.
+  - **YouTube & SoundCloud Downloader:** Offline extraction powered by `yt-dlp.exe` and `ffmpeg.exe`.
+  - **Google Drive Cloud Sync:** Browse and download music directly from Google Drive (v3 API).
 
 ---
 
 ### 3. Visual Immersion & Refined User Experience
 
 - **Dynamic 60-30-10 Adaptive Theming:**
-  - Automatically samples dominant color palettes from album cover art to generate balanced primary (`60%`), secondary (`30%`), and accent (`10%`) colors for the UI.
+  - Automatically samples dominant, secondary, and vibrant accent colors from album art using Rust 3-cluster k-means on 24×24 thumbnails.
 - **Personalization Studio:**
-  - **3 Accent Color Modes:** Dynamic track-based, background wallpaper-based, or custom user color (with 8 curated presets, HEX input, and HTML5 color picker).
-  - **Custom Backgrounds:** Choose any custom wallpaper with adjustable blur and brightness controls.
-  - **Display Modes:** Toggle between **Classic Mode** (icons + descriptive labels) and **Sleek Mode** (clean icon-only interface with full hover tooltips).
+  - **3 Accent Color Modes:** Dynamic track-based, background wallpaper-based, or custom user color.
+  - **Custom Backgrounds & VFX:** Custom image/video wallpapers with adjustable blur/brightness, plus WebGL 2 particle VFX (`Snow`, `Embers`, `Bubbles`).
+  - **Display Modes:** Toggle between **Classic Mode** (icons + labels) and **Sleek Mode** (icon-only with tooltips).
 - **Multi-Source Synced Lyrics:**
-  - Priority fallback across embedded tags (USLT/SYLT), companion `.lrc` files, **LRCLIB** (with auto-retry and 503 cooldown handling), **NetEase Cloud Music**, and **Kugou Music**.
-  - Permanent SQLite caching for instantaneous (0ms) lyrics loading on subsequent plays.
-  - Real-time lyric offset adjustment ($\pm 0.5\text{s}$) with per-track database persistence.
-  - Full-screen vinyl view with synchronized spinning disc and word-by-word karaoke highlighting.
+  - Priority fallback across embedded tags (`USLT`/`SYLT`), companion `.lrc` files, **LRCLIB**, **NetEase Cloud Music**, **Kugou Music**, and **Musixmatch**.
+  - SQLite caching for instant subsequent loads and per-track lyric offset adjustment.
+  - Full-screen vinyl view with synchronized disc and karaoke highlighting.
 - **Mei's Spotlight (`Ctrl + K` / `Cmd + K`):**
-  - Fast-action command palette for quick search across tracks, artists, albums, playlists, playback commands, DSP settings, and online sources.
+  - Fast-action command palette across tracks, artists, albums, playlists, DSP commands, and online sources.
 - **Real-Time Visualizations:**
-  - 60 FPS HTML5 Canvas audio spectrum visualizer.
-  - Waterfall WebGL Spectrogram for frequency-time audio analysis.
+  - 60 FPS Canvas audio spectrum visualizer and WebGL Spectrogram modal (backed by zero-copy binary `tauri::ipc::Response` audio buffer transfers).
 - **Mini-Player & Window Utilities:**
-  - Compact Picture-in-Picture (PiP) mini-player for background listening.
-  - System Tray integration with quick controls and localized menus.
-  - Responsive multi-window layout with automatic icon collapsing and hidden scrollbars (`.no-scrollbar`).
-
----
-
-### 4. High-Performance Architecture & Resource Efficiency
-
-- **Embedded SQLite3 Engine (via Koffi C-FFI):**
-  - Powered by embedded `sqlite3.dll` with WAL mode enabled (`PRAGMA journal_mode = WAL`).
-  - Replaces fragile monolithic JSON cache files with ACID-compliant storage for track metadata, theme palettes, library indexes, and listening history.
-  - Delivers point lookups in $0\text{ms}$ and batch inserts of 5,000 tracks in $\sim 13\text{ms}$.
-- **Zero Disk Waste DynamicCoverArt:**
-  - Album art is resized and compressed entirely in RAM via an internal HTTP stream server (`127.0.0.1:<port>/cover`) and Electron's `nativeImage` API.
-  - Eliminates thousands of cached thumbnail files on disk ($0\text{ bytes}$ wasted disk space).
-- **Multi-Level Resource Optimization:**
-  - **3 Performance Modes:**
-    - _Default Mode:_ Full dynamic ambient backdrops, spinning vinyl animations, and WebGL visualizations.
-    - _Lite Mode:_ Disables heavy graphical effects to minimize CPU and GPU load.
-    - _Core Mode:_ Ultra-lightweight profile with stripped Web Audio nodes for minimum RAM consumption on resource-constrained systems.
-  - **Deep Memory Trimming:** Win32 `SetProcessWorkingSetSize` invocation trims idle memory across all processes (Main, Renderer, GPU, Audio) down to minimal footprints without audio interruption.
-  - **Full-Viewport Virtualization:** `react-virtuoso` renders 50,000+ tracks smoothly at 60 FPS by keeping fewer than 50 DOM nodes mounted.
-
----
-
-### 5. Management, Analytics & Quality of Life (QoL)
-
-- **Comprehensive Tag Editor:** Edit ID3v2 tags (MP3), Vorbis Comments (FLAC), and DSD metadata directly within the app.
-- **Listening Analytics (Music Insights):** Track real listening time (filtered against rapid skipping), 24-hour listening rhythm, weekday breakdown, top artists, and audio format distribution.
-- **Smart Playlists & Duplicate Finder:** Quickly detect duplicate songs and generate automatic smart playlists by criteria (format, artist, recently added, top played).
-- **Playlist Management & Portability:** Import and export standard `.m3u8` playlists and backup/restore full app settings in `.json`.
-- **Discord Rich Presence:** Displays current track, artist, album, live playback time, and Hi-Res quality badges (e.g., `FLAC 24-BIT`, `DSD64`).
-- **Global Media Controls:** Supports Windows Media Keys, Action Center OSD (`navigator.mediaSession`), and customizable global keyboard shortcuts.
-- **Bilingual Localization:** 100% pure English and 100% pure Vietnamese translations across the entire application.
+  - Frameless custom title bar with Win32 DWM integration, Picture-in-Picture mini-player (`400×120` Always-on-Top), and System Tray integration.
 
 ---
 
 ## Technical Architecture
 
-```
-                    +------------------------------------------------+
-                    |            Renderer Process (React 19)         |
-                    |  - Zustand Stores & Custom Hooks               |
-                    |  - DynamicCoverArt & WebGL Visualizer          |
-                    |  - Table / Grid / Compact Virtualized Views    |
-                    +-----------------------+------------------------+
-                                            |
-                                  Context Bridge (window.api)
-                                            |
-                    +-----------------------v------------------------+
-                    |          Main Process (Node.js & Electron)     |
-                    |  - Root Orchestrator (src/main/index.ts)       |
-                    |  - Internal HTTP Stream Server (Audio/Covers)  |
-                    |  - Library Scanner (Non-blocking async)        |
-                    |  - Soulseek & Online Streaming Dispatcher      |
-                    +-----------+------------------------+-----------+
-                                |                        |
-               Koffi C-FFI direct binding       Koffi C-FFI direct binding
-                                |                        |
-                    +-----------v------------+  +--------v-----------+
-                    |  BASS Audio C-API DLLs |  |  SQLite3 C-API DLL |
-                    |  - bass.dll            |  |  (sqlite3.dll /    |
-                    |  - basswasapi.dll      |  |   winsqlite3.dll)  |
-                    |  - bassasio.dll        |  |                    |
-                    |  - bassdsd.dll         |  |  WAL ACID Storage  |
-                    |  - bassflac/opus/alac  |  +--------------------+
-                    +-----------+------------+
+```text
+                    +---------------------------------------------------+
+                    |        WebView2 Frontend (React 19 + TS)          |
+                    |  - Zustand Stores & Custom Hooks                  |
+                    |  - Virtualized Views (react-virtuoso)             |
+                    |  - Tauri Bridge (src/renderer/src/bridge/)        |
+                    +-------------------------+-------------------------+
+                                              |
+                            Tauri v2 IPC (invoke / listen / binary)
+                                              |
+                    +-------------------------v-------------------------+
+                    |           Native Rust Backend (src-tauri/)        |
+                    |  - Axum HTTP Server (127.0.0.1:49876)             |
+                    |    /local-audio, /cover (SIMD LRU), /image, /play |
+                    |  - Parallel Scanner (walkdir + rayon + lofty)     |
+                    |  - Native Soulseek TCP, YTM, SoundCloud, Drive    |
+                    |  - Win32 DPAPI, Job Objects, Memory Trimming      |
+                    +-----------+-------------------------+-------------+
+                                |                         |
+                        libloading FFI              rusqlite (bundled)
+                                |                         |
+                    +-----------v-----------+   +---------v-------------+
+                    |  BASS Audio C-API     |   |  SQLite3 WAL Database |
+                    |  - bass.dll           |   |  - Track Metadata     |
+                    |  - basswasapi.dll     |   |  - Theme Palettes     |
+                    |  - bassasio.dll       |   |  - Playlists & Stats  |
+                    |  - bassdsd/flac/opus  |   |  - Lyrics Cache       |
+                    +-----------+-----------+   +-----------------------+
                                 |
                    Direct Bitstream to Hardware
                                 |
-                    +-----------v------------+
-                    | DAC / Audiophile Audio |
-                    | Endpoints (WASAPI/ASIO)|
-                    +------------------------+
+                    +-----------v-----------+
+                    | DAC / Audio Endpoints |
+                    | (WASAPI Exclusive /   |
+                    |  ASIO Native DSD)     |
+                    +-----------------------+
 ```
 
 ---
 
 ## Tech Stack
 
-| Domain                   | Technology / Library                                                       |
-| :----------------------- | :------------------------------------------------------------------------- |
-| **Runtime & Framework**  | Electron `^39.2.6`, Node.js (integrated)                                   |
-| **Frontend & UI**        | React `^19.2.1`, TypeScript `^5.9.3`, Tailwind CSS `^4.3.3`, Lucide React  |
-| **Build & Tooling**      | Vite `^7.2.6`, `electron-vite` `^5.0.0`, `electron-builder` `^26.0.12`     |
-| **Audio Core**           | BASS Audio Library (WASAPI, ASIO, DSD, FLAC, OPUS, ALAC), Web Audio API    |
-| **Native Interop**       | `koffi` `^3.3.3` (High-performance C-FFI bridge)                           |
-| **Embedded Database**    | SQLite3 C-API (`sqlite3.dll` / `winsqlite3.dll` via Koffi)                 |
-| **Virtualization & DnD** | `react-virtuoso` `^4.18.11`, `@dnd-kit/core`, `@dnd-kit/sortable`          |
-| **State Management**     | `zustand` `^5.0.15` (Modular atomic stores)                                |
-| **Metadata & Media**     | `music-metadata`, `node-id3`, custom TypeScript FLAC Vorbis writer         |
-| **Online & Downloads**   | `slsk-client` (Soulseek P2P), `yt-dlp-exec`, `node-youtube-music`, `axios` |
-| **Integrations**         | `@xhayper/discord-rpc`, Windows Media Session API                          |
+| Domain                   | Technology / Library                                                              |
+| :----------------------- | :-------------------------------------------------------------------------------- |
+| **Desktop Framework**    | Tauri `v2` (`tauri`, `dialog`, `opener`, `global-shortcut`, `updater`, `process`, `single-instance`) |
+| **Backend Runtime**      | Rust (2021 edition), `tokio`, `axum`, `tower-http`, `reqwest` (`rustls-tls`)      |
+| **Frontend & UI**        | React `19`, TypeScript `5.9`, Tailwind CSS `v4`, Vite `7`, Lucide React, Motion   |
+| **Audio Core**           | BASS Audio Library (WASAPI, ASIO, DSD, FLAC, OPUS, ALAC via `libloading`), Web Audio API |
+| **Embedded Database**    | SQLite3 WAL (`rusqlite` bundled)                                                  |
+| **Metadata & Graphics**  | `lofty`, custom DSF/DFF ID3v2 parser/writer, `walkdir`, `rayon`, `image`, `fast_image_resize` |
+| **State & Virtualization**| `zustand`, `react-virtuoso`, `@dnd-kit/core`, `@dnd-kit/sortable`                |
+| **Integrations**         | `discord-rich-presence`, `yt-dlp.exe`, `ffmpeg.exe`, Win32 DPAPI (`windows`)      |
 
 ---
 
@@ -188,9 +152,15 @@ Mei's Radio provides two independent, high-fidelity playback pipelines:
 
 ### Prerequisites
 
-- **Operating System:** Windows 10 or Windows 11 (64-bit recommended for WASAPI Exclusive and ASIO drivers).
-- **Node.js:** Node.js LTS version 20.x or higher.
-- **Package Manager:** `npm` (included with Node.js).
+- **Operating System:** Windows 10 or Windows 11 (64-bit, required for WASAPI Exclusive / ASIO / WebView2 / Win32 APIs).
+- **Node.js:** Node.js LTS version 20.x or higher (with `npm`).
+- **Rust Toolchain:** Latest stable `rustc` & `cargo` via [rustup](https://rustup.rs/).
+- **WebView2 Runtime:** Microsoft Edge WebView2 (pre-installed on Windows 10/11).
+- **NSIS (optional, for installer builds):** Required only when building the Windows NSIS installer (`npm run build:win`).
+- **External Native Binaries (`resources/bin/`):** Not committed to Git due to binary size/licensing. Place them in `resources/bin/` before running or bundling:
+  - `resources/bin/ffmpeg.exe`
+  - `resources/bin/yt-dlp.exe`
+  - `resources/bin/bass/`: `bass.dll`, `basswasapi.dll`, `bassasio.dll`, `bassdsd.dll`, `bassflac.dll`, `bassopus.dll`, `bassalac.dll`
 
 ### Installation
 
@@ -201,13 +171,14 @@ Mei's Radio provides two independent, high-fidelity playback pipelines:
    cd meisradio
    ```
 
-2. **Install dependencies:**
+2. **Install Node dependencies:**
 
    ```bash
    npm install
    ```
 
-3. **Launch in development mode (with Hot Module Replacement):**
+3. **Launch in development mode (Vite HMR + Tauri Rust backend):**
+
    ```bash
    npm run dev
    ```
@@ -216,16 +187,16 @@ Mei's Radio provides two independent, high-fidelity playback pipelines:
 
 ## Available Scripts
 
-| Command                | Description                                                                              |
-| :--------------------- | :--------------------------------------------------------------------------------------- |
-| `npm run dev`          | Starts the application in development mode with HMR via `electron-vite`.                 |
-| `npm run build`        | Runs TypeScript type checking and compiles the project.                                  |
-| `npm run typecheck`    | Validates TypeScript types across both Node (Main/Preload) and Web (Renderer).           |
-| `npm test`             | Executes unit and integration tests using `vitest`.                                      |
-| `npm run lint`         | Lints the codebase using ESLint 9.                                                       |
-| `npm run format`       | Formats all code files with Prettier.                                                    |
-| `npm run build:win`    | Builds and packages the production Windows installer (`.exe` NSIS installer) in `dist/`. |
-| `npm run build:unpack` | Compiles and outputs an unpacked executable directory for quick testing.                 |
+| Command             | Description                                                                   |
+| :------------------ | :---------------------------------------------------------------------------- |
+| `npm run dev`       | Starts the Tauri v2 desktop app in development mode (`tauri dev` + Vite HMR). |
+| `npm run dev:web`   | Starts only the Vite frontend dev server (`http://localhost:5173`).           |
+| `npm run build`     | Runs frontend typecheck and builds the Vite bundle into `dist-web/`.          |
+| `npm run build:win` | Runs typecheck and packages the Windows NSIS installer via `tauri build`.     |
+| `npm run typecheck` | Validates TypeScript types (`tsc --noEmit -p tsconfig.web.json`).             |
+| `npm test`          | Runs frontend Vitest suite and Rust `cargo test`.                             |
+| `npm run lint`      | Lints the frontend codebase with ESLint 9.                                    |
+| `npm run format`    | Formats code files with Prettier.                                             |
 
 ---
 

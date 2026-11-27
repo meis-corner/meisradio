@@ -108,7 +108,7 @@ export async function removeTrackKeysFromStores(keys: string[]): Promise<void> {
     for (const rawKey of keySet) {
       if (!playlistKeys.has(normalizeKey(rawKey))) continue
       try {
-        // @ts-ignore — preload API có thể không được khai báo đầy đủ trong env build
+        // Bridge API có thể không khả dụng trong môi trường web thuần
         const res = await window.api?.removeTrackFromUserPlaylist?.(pl.id, rawKey)
         if (res?.success && Array.isArray(res.playlists)) {
           lastPlaylists = res.playlists

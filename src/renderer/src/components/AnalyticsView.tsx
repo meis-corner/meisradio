@@ -85,13 +85,15 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
   }, [fetchStats])
 
   const formatDurationText = (seconds: number): string => {
-    if (!seconds || seconds <= 0) return language === 'vi' ? '0 phút' : '0 min'
+    if (!seconds || seconds <= 0) return language === 'vi' ? '0 phút' : '0 mins'
     const hrs = Math.floor(seconds / 3600)
     const mins = Math.floor((seconds % 3600) / 60)
+    const hrUnit = hrs === 1 ? 'hr' : 'hrs'
+    const minUnit = mins === 1 ? 'min' : 'mins'
     if (hrs > 0) {
-      return language === 'vi' ? `${hrs} Giờ ${mins} Phút` : `${hrs} hrs ${mins} mins`
+      return language === 'vi' ? `${hrs} Giờ ${mins} Phút` : `${hrs} ${hrUnit} ${mins} ${minUnit}`
     }
-    return language === 'vi' ? `${mins} Phút` : `${mins} mins`
+    return language === 'vi' ? `${mins} Phút` : `${mins} ${minUnit}`
   }
 
   const formatTimeOnly = (seconds: number): string => {
@@ -168,27 +170,14 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
     }
   }
 
-  const getFormatBadgeStyle = (fmt: string) => {
-    const f = (fmt || '').toUpperCase()
-    if (f.includes('DSD') || f.includes('DSF')) {
-      return 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-    }
-    if (f.includes('FLAC')) {
-      return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-    }
-    if (f.includes('HI-RES') || f.includes('WAV')) {
-      return 'bg-purple-500/20 text-purple-300 border-purple-500/30'
-    }
-    if (f.includes('ONLINE')) {
-      return 'bg-sky-500/20 text-sky-300 border-sky-500/30'
-    }
-    return 'bg-zinc-700/40 text-zinc-300 border-zinc-600/30'
+  const getFormatBadgeStyle = (_fmt: string) => {
+    return 'bg-theme-30/70 text-zinc-200 border-theme-30'
   }
 
   return (
     <div className="w-full max-w-7xl mx-auto space-y-6 pb-24 text-zinc-100 select-none no-scrollbar">
       {/* HEADER SECTION */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-theme-60/80 via-theme-60/50 to-theme-10/10 border border-theme-30/40 shadow-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 shadow-sm">
         <div className="flex items-center gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
@@ -199,7 +188,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
 
         {/* TIME RANGE FILTER TABS & REFRESH */}
         <div className="flex items-center gap-2 self-start sm:self-auto flex-wrap">
-          <div className="flex items-center p-1 rounded-xl bg-theme-60/90 border border-theme-30/60 shadow-inner">
+          <div className="flex items-center p-1 rounded-xl bg-theme-60/50 border border-theme-30/60 shadow-inner">
             {(['7d', '30d', '90d', 'all'] as TimeRangeKey[]).map((rangeKey) => {
               const labelMap: Record<TimeRangeKey, string> = {
                 '7d': t('analytics.range7d'),
@@ -214,8 +203,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                   onClick={() => setActiveRange(rangeKey)}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-theme-10 text-white shadow-md shadow-theme-10/30'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      ? 'bg-theme-30/80 text-white border border-theme-30'
+                      : 'text-zinc-400 hover:text-white hover:bg-theme-30/40 border border-transparent'
                   }`}
                 >
                   {labelMap[rangeKey]}
@@ -227,7 +216,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
           <button
             onClick={fetchStats}
             disabled={loading}
-            className="px-3 py-2 rounded-xl bg-theme-60/80 hover:bg-theme-10/20 text-zinc-300 hover:text-theme-10 border border-theme-30/60 transition shadow-sm cursor-pointer disabled:opacity-50 flex items-center gap-1.5 text-xs font-medium"
+            className="px-3 py-2 rounded-xl bg-theme-60/50 hover:bg-theme-30/60 text-zinc-200 hover:text-white border border-theme-30/60 transition shadow-sm cursor-pointer disabled:opacity-50 flex items-center gap-1.5 text-xs font-medium"
             title={t('analytics.refresh')}
           >
             <span>{t('analytics.refresh')}</span>
@@ -238,8 +227,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
       {/* KPI METRIC CARDS ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* CARD 1: TOTAL LISTENING TIME */}
-        <div className="p-5 rounded-2xl bg-theme-60/50 border border-theme-30/40 hover:border-theme-30/80 transition shadow-md relative overflow-hidden group">
-          <div className="absolute -right-3 -top-3 w-20 h-20 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all pointer-events-none" />
+        <div className="p-5 rounded-2xl bg-theme-60/40 border border-theme-30/60 hover:bg-theme-30/40 transition shadow-sm relative overflow-hidden group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('analytics.totalListeningTime')}
@@ -249,7 +237,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
             {stats ? formatDurationText(stats.overview.totalListenSeconds) : '0h 00m'}
           </div>
           <p className="text-xs text-zinc-400 mt-1 flex items-center gap-1">
-            <span className="text-emerald-400 font-medium">
+            <span className="text-zinc-200 font-medium">
               {stats && stats.dailyActivity.length > 0
                 ? `${Math.round(stats.overview.totalListenSeconds / 60 / Math.max(1, stats.dailyActivity.length))}m`
                 : '0m'}
@@ -259,8 +247,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
         </div>
 
         {/* CARD 2: TOTAL PLAYS & UNIQUE TRACKS */}
-        <div className="p-5 rounded-2xl bg-theme-60/50 border border-theme-30/40 hover:border-theme-30/80 transition shadow-md relative overflow-hidden group">
-          <div className="absolute -right-3 -top-3 w-20 h-20 bg-sky-500/10 rounded-full blur-xl group-hover:bg-sky-500/20 transition-all pointer-events-none" />
+        <div className="p-5 rounded-2xl bg-theme-60/40 border border-theme-30/60 hover:bg-theme-30/40 transition shadow-sm relative overflow-hidden group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('analytics.totalPlays')}
@@ -269,52 +256,50 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
           <div className="text-2xl font-black text-white tracking-tight">
             {stats ? stats.overview.totalPlays.toLocaleString() : '0'}{' '}
             <span className="text-sm font-normal text-zinc-400">
-              {language === 'vi' ? 'lượt' : 'plays'}
+              {language === 'vi' ? 'lượt' : stats?.overview.totalPlays === 1 ? 'play' : 'plays'}
             </span>
           </div>
           <p className="text-xs text-zinc-400 mt-1 truncate">
-            <span className="text-sky-400 font-medium">{stats?.overview.uniqueTracks || 0}</span>{' '}
-            {t('analytics.uniqueTracks')} •{' '}
-            <span className="text-sky-400 font-medium">{stats?.overview.uniqueArtists || 0}</span>{' '}
-            {t('analytics.uniqueArtists')}
+            <span className="text-zinc-200 font-medium">{stats?.overview.uniqueTracks || 0}</span>{' '}
+            {t('analytics.uniqueTracks', { count: stats?.overview.uniqueTracks || 0 })} •{' '}
+            <span className="text-zinc-200 font-medium">{stats?.overview.uniqueArtists || 0}</span>{' '}
+            {t('analytics.uniqueArtists', { count: stats?.overview.uniqueArtists || 0 })}
           </p>
         </div>
 
         {/* CARD 3: AUDIOPHILE QUALITY SCORE */}
-        <div className="p-5 rounded-2xl bg-theme-60/50 border border-theme-30/40 hover:border-theme-30/80 transition shadow-md relative overflow-hidden group">
-          <div className="absolute -right-3 -top-3 w-20 h-20 bg-amber-500/10 rounded-full blur-xl group-hover:bg-amber-500/20 transition-all pointer-events-none" />
+        <div className="p-5 rounded-2xl bg-theme-60/40 border border-theme-30/60 hover:bg-theme-30/40 transition shadow-sm relative overflow-hidden group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('analytics.audiophileQuality')}
             </span>
           </div>
-          <div className="text-2xl font-black text-amber-300 tracking-tight flex items-baseline gap-2">
+          <div className="text-2xl font-black text-white tracking-tight flex items-baseline gap-2">
             <span>{stats ? `${Math.round(stats.overview.losslessRatio * 100)}%` : '0%'}</span>
-            <span className="text-xs font-medium text-amber-400/90 uppercase tracking-wide">
+            <span className="text-xs font-medium text-zinc-400 uppercase tracking-wide">
               Lossless
             </span>
           </div>
           <p className="text-xs text-zinc-400 mt-1 truncate flex items-center gap-1.5">
-            <span className="text-amber-400 font-medium">
+            <span className="text-zinc-200 font-medium">
               {stats ? `${Math.round(stats.overview.hiResRatio * 100)}%` : '0%'}
             </span>
             <span>Hi-Res</span>
             <span>•</span>
-            <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">
+            <span className="px-1.5 py-0.2 rounded bg-theme-30/70 border border-theme-30 text-zinc-200 font-bold text-[10px]">
               {stats?.overview.dsdPlays || 0} DSD
             </span>
           </p>
         </div>
 
         {/* CARD 4: BIT-PERFECT RATIO */}
-        <div className="p-5 rounded-2xl bg-theme-60/50 border border-theme-30/40 hover:border-theme-30/80 transition shadow-md relative overflow-hidden group">
-          <div className="absolute -right-3 -top-3 w-20 h-20 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none" />
+        <div className="p-5 rounded-2xl bg-theme-60/40 border border-theme-30/60 hover:bg-theme-30/40 transition shadow-sm relative overflow-hidden group">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               {t('analytics.bitPerfectRatio')}
             </span>
           </div>
-          <div className="text-2xl font-black text-purple-300 tracking-tight">
+          <div className="text-2xl font-black text-white tracking-tight">
             {stats ? `${Math.round(stats.overview.bitPerfectRatio * 100)}%` : '0%'}
           </div>
           <p className="text-xs text-zinc-400 mt-1 truncate">WASAPI Exclusive / ASIO Direct</p>
@@ -323,7 +308,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
 
       {/* EMPTY DATA NOTICE IF NO PLAYS RECORDED */}
       {!loading && stats && stats.overview.totalPlays === 0 && (
-        <div className="p-8 rounded-2xl bg-theme-60/40 border border-theme-30/40 text-center space-y-3">
+        <div className="p-8 rounded-2xl bg-theme-60/40 border border-theme-30/60 text-center space-y-3">
           <h3 className="text-base font-bold text-white">{t('analytics.noData')}</h3>
           <p className="text-xs text-zinc-400 max-w-md mx-auto">{t('analytics.noDataDesc')}</p>
         </div>
@@ -332,7 +317,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
       {/* VISUAL CHARTS SECTION 1: 24-HOUR RHYTHM & 7-DAY WEEKDAY ACTIVITY */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* CHART 1: 24-HOUR LISTENING RHYTHM (2 COLS) */}
-        <div className="lg:col-span-2 p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+        <div className="lg:col-span-2 p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -340,7 +325,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
               </h2>
             </div>
             {maxHourCount > 0 && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-theme-10/15 border border-theme-10/30 text-theme-10 text-xs font-semibold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-theme-30/70 border border-theme-30 text-zinc-200 text-xs font-semibold">
                 <span>
                   {t('analytics.peakHour')}: {peakHourIndex}:00 - {peakHourIndex + 1}:00
                 </span>
@@ -367,8 +352,8 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                     {/* Tooltip on hover */}
                     {isHovered && (
                       <div className="absolute -top-11 z-30 px-2 py-1 rounded-md bg-zinc-900 border border-zinc-700 text-[11px] font-semibold text-white whitespace-nowrap shadow-xl pointer-events-none">
-                        {hr}h00 - {hr}h59: <span className="text-theme-10">{count}</span>{' '}
-                        {t('analytics.playsCount')}
+                        {hr}h00 - {hr}h59: <span className="text-zinc-200">{count}</span>{' '}
+                        {t('analytics.playsCount', { count })}
                       </div>
                     )}
 
@@ -377,12 +362,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                       style={{ height: `${heightPercent}%` }}
                       className={`w-full rounded-t-md transition-all duration-300 ${
                         isPeak
-                          ? 'bg-gradient-to-t from-theme-10 to-amber-400 shadow-md shadow-theme-10/30'
+                          ? 'bg-gradient-to-t from-zinc-400/70 to-zinc-200'
                           : isHovered
-                            ? 'bg-theme-10/90'
+                            ? 'bg-gradient-to-t from-zinc-400/50 to-zinc-200/80'
                             : count > 0
-                              ? 'bg-theme-10/40 hover:bg-theme-10/70'
-                              : 'bg-zinc-800/40'
+                              ? 'bg-gradient-to-t from-zinc-600/35 to-zinc-400/50 hover:from-zinc-500/45 hover:to-zinc-300/65'
+                              : 'bg-zinc-600/20'
                       }`}
                     />
                     <span className="text-[9px] sm:text-[10px] text-zinc-500 mt-1 font-mono">
@@ -395,7 +380,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
         </div>
 
         {/* CHART 2: WEEKDAY DISTRIBUTION (1 COL) */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4 flex flex-col justify-between">
+        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 flex flex-col justify-between shadow-sm">
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <span>{t('analytics.weekdayActivity')}</span>
@@ -417,18 +402,18 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                   >
                     {isHovered && (
                       <div className="absolute -top-11 z-30 px-2 py-1 rounded-md bg-zinc-900 border border-zinc-700 text-[11px] font-semibold text-white whitespace-nowrap shadow-xl pointer-events-none">
-                        {weekdayFullLabels[dayIdx]}: <span className="text-sky-400">{count}</span>{' '}
-                        {t('analytics.playsCount')}
+                        {weekdayFullLabels[dayIdx]}: <span className="text-zinc-200">{count}</span>{' '}
+                        {t('analytics.playsCount', { count })}
                       </div>
                     )}
                     <div
                       style={{ height: `${heightPercent}%` }}
                       className={`w-full rounded-t-md transition-all duration-300 ${
                         isHovered
-                          ? 'bg-sky-400'
+                          ? 'bg-gradient-to-t from-zinc-400/55 to-zinc-200/80'
                           : count > 0
-                            ? 'bg-sky-500/40 hover:bg-sky-400/70'
-                            : 'bg-zinc-800/40'
+                            ? 'bg-gradient-to-t from-zinc-600/35 to-zinc-400/50 hover:from-zinc-500/45 hover:to-zinc-300/65'
+                            : 'bg-zinc-600/20'
                       }`}
                     />
                     <span className="text-[11px] text-zinc-400 mt-1 font-semibold">
@@ -444,7 +429,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
       {/* VISUAL CHARTS SECTION 2: FORMAT BREAKDOWN & DAILY ACTIVITY TREND */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* FORMAT BREAKDOWN LIST (1 COL) */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <span>{t('analytics.formatBreakdown')}</span>
@@ -468,10 +453,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                       {item.percentage.toFixed(1)}%)
                     </span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-theme-60/80 overflow-hidden">
                     <div
                       style={{ width: `${Math.min(100, item.percentage)}%` }}
-                      className="h-full rounded-full bg-gradient-to-r from-theme-10 to-amber-400 transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-zinc-400/70 to-zinc-200/90 transition-all duration-500"
                     />
                   </div>
                 </div>
@@ -485,7 +470,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
         </div>
 
         {/* DAILY ACTIVITY TREND (2 COLS) */}
-        <div className="lg:col-span-2 p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+        <div className="lg:col-span-2 p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -510,15 +495,17 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                     >
                       {/* Tooltip on hover */}
                       <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-12 z-30 px-2 py-1 rounded-md bg-zinc-900 border border-zinc-700 text-[11px] font-semibold text-white whitespace-nowrap shadow-xl pointer-events-none">
-                        {dItem.date}: <span className="text-emerald-400">{dItem.plays}</span> lượt (
-                        {dItem.minutes} phút)
+                        {dItem.date}: <span className="text-zinc-200">{dItem.plays}</span>{' '}
+                        {language === 'vi' ? 'lượt' : dItem.plays === 1 ? 'play' : 'plays'} (
+                        {dItem.minutes}{' '}
+                        {language === 'vi' ? 'phút' : dItem.minutes === 1 ? 'min' : 'mins'})
                       </div>
                       <div
                         style={{ height: `${heightPercent}%` }}
                         className={`w-full rounded-t-sm transition-all duration-300 ${
                           dItem.plays > 0
-                            ? 'bg-gradient-to-t from-emerald-600/60 to-emerald-400 hover:from-emerald-500 hover:to-emerald-300'
-                            : 'bg-zinc-800/40'
+                            ? 'bg-gradient-to-t from-zinc-600/35 to-zinc-400/55 hover:from-zinc-400/55 hover:to-zinc-200/80'
+                            : 'bg-zinc-600/20'
                         }`}
                       />
                       <span className="text-[9px] text-zinc-500 mt-1 font-mono truncate w-full text-center">
@@ -540,7 +527,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
       {/* LEADERBOARDS ROW: TOP ARTISTS & TOP ALBUMS & TOP GENRES */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* TOP 10 ARTISTS */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <span>{t('analytics.topArtists')}</span>
@@ -558,12 +545,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                         <span
                           className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0 ${
                             idx === 0
-                              ? 'bg-amber-400 text-black shadow-md shadow-amber-400/20'
+                              ? 'bg-theme-30 text-white'
                               : idx === 1
-                                ? 'bg-zinc-300 text-black'
+                                ? 'bg-theme-30/70 text-zinc-200'
                                 : idx === 2
-                                  ? 'bg-amber-700 text-white'
-                                  : 'bg-zinc-800 text-zinc-400'
+                                  ? 'bg-theme-30/50 text-zinc-300'
+                                  : 'bg-theme-60/60 text-zinc-400'
                           }`}
                         >
                           {idx + 1}
@@ -571,14 +558,15 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                         <span className="font-semibold text-zinc-200 truncate">{artist.name}</span>
                       </div>
                       <span className="text-zinc-400 shrink-0 text-[11px]">
-                        <strong className="text-white">{artist.plays}</strong> lượt •{' '}
+                        <strong className="text-white">{artist.plays}</strong>{' '}
+                        {language === 'vi' ? 'lượt' : artist.plays === 1 ? 'play' : 'plays'} •{' '}
                         {formatTimeOnly(artist.totalSeconds)}
                       </span>
                     </div>
-                    <div className="w-full h-1 rounded-full bg-zinc-800 overflow-hidden">
+                    <div className="w-full h-1 rounded-full bg-theme-60/80 overflow-hidden">
                       <div
                         style={{ width: `${widthPercent}%` }}
-                        className="h-full rounded-full bg-theme-10 transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-zinc-400/70 to-zinc-200/90 transition-all duration-300"
                       />
                     </div>
                   </div>
@@ -593,7 +581,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
         </div>
 
         {/* TOP 10 ALBUMS */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <span>{t('analytics.topAlbums')}</span>
@@ -611,12 +599,12 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                         <span
                           className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0 ${
                             idx === 0
-                              ? 'bg-sky-400 text-black'
+                              ? 'bg-theme-30 text-white'
                               : idx === 1
-                                ? 'bg-zinc-300 text-black'
+                                ? 'bg-theme-30/70 text-zinc-200'
                                 : idx === 2
-                                  ? 'bg-zinc-400 text-black'
-                                  : 'bg-zinc-800 text-zinc-400'
+                                  ? 'bg-theme-30/50 text-zinc-300'
+                                  : 'bg-theme-60/60 text-zinc-400'
                           }`}
                         >
                           {idx + 1}
@@ -627,13 +615,14 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                         </div>
                       </div>
                       <span className="text-zinc-400 shrink-0 text-[11px]">
-                        <strong className="text-white">{album.plays}</strong> lượt
+                        <strong className="text-white">{album.plays}</strong>{' '}
+                        {language === 'vi' ? 'lượt' : album.plays === 1 ? 'play' : 'plays'}
                       </span>
                     </div>
-                    <div className="w-full h-1 rounded-full bg-zinc-800 overflow-hidden">
+                    <div className="w-full h-1 rounded-full bg-theme-60/80 overflow-hidden">
                       <div
                         style={{ width: `${widthPercent}%` }}
-                        className="h-full rounded-full bg-sky-400 transition-all duration-300"
+                        className="h-full rounded-full bg-gradient-to-r from-zinc-400/70 to-zinc-200/90 transition-all duration-300"
                       />
                     </div>
                   </div>
@@ -648,7 +637,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
         </div>
 
         {/* TOP 8 GENRES */}
-        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+        <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <span>{t('analytics.topGenres')}</span>
@@ -666,10 +655,10 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                       {genre.percentage.toFixed(1)}%)
                     </span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-theme-60/80 overflow-hidden">
                     <div
                       style={{ width: `${Math.min(100, genre.percentage)}%` }}
-                      className="h-full rounded-full bg-purple-400 transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-zinc-400/70 to-zinc-200/90 transition-all duration-500"
                     />
                   </div>
                 </div>
@@ -684,7 +673,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
       </div>
 
       {/* TOP 15 MOST PLAYED TRACKS LEADERBOARD */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/40 space-y-4">
+      <div className="p-5 sm:p-6 rounded-2xl bg-theme-60/40 border border-theme-30/60 space-y-4 shadow-sm">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
             <span>{t('analytics.mostPlayedTracks')}</span>
@@ -697,7 +686,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
         <div className="overflow-x-auto no-scrollbar">
           <table className="w-full text-left text-xs text-zinc-300 border-collapse">
             <thead>
-              <tr className="border-b border-theme-30/30 text-zinc-500 uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-theme-30/60 text-zinc-500 uppercase tracking-wider text-[11px]">
                 <th className="py-2.5 px-3 w-10 text-center">#</th>
                 <th className="py-2.5 px-3">{language === 'vi' ? 'TÊN BÀI HÁT' : 'TITLE'}</th>
                 <th className="py-2.5 px-3 hidden sm:table-cell">
@@ -721,13 +710,13 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                   <tr
                     key={idx}
                     onClick={() => handleTrackClick(track)}
-                    className="border-b border-theme-30/15 hover:bg-theme-10/10 cursor-pointer transition group"
+                    className="border-b border-theme-30/30 hover:bg-theme-30/40 cursor-pointer transition group"
                   >
-                    <td className="py-2.5 px-3 text-center font-bold text-zinc-400 group-hover:text-theme-10">
+                    <td className="py-2.5 px-3 text-center font-bold text-zinc-400 group-hover:text-white">
                       {idx + 1}
                     </td>
                     <td className="py-2.5 px-3 min-w-[160px] max-w-[260px]">
-                      <p className="font-semibold text-white truncate group-hover:text-theme-10 transition">
+                      <p className="font-semibold text-white truncate group-hover:text-white transition">
                         {track.title}
                       </p>
                       <p className="text-[11px] text-zinc-400 truncate">{track.artist}</p>
@@ -755,7 +744,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({ onPlayTrack }) => 
                           e.stopPropagation()
                           handleTrackClick(track)
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-theme-10/20 text-theme-10 hover:bg-theme-10 hover:text-white text-[11px] font-semibold transition shadow-sm cursor-pointer ml-auto"
+                        className="px-2.5 py-1 rounded-lg bg-theme-30/70 text-zinc-200 hover:bg-theme-30 hover:text-white border border-theme-30 text-[11px] font-semibold transition cursor-pointer ml-auto"
                         title="Phát bài này"
                       >
                         {language === 'vi' ? 'Phát' : 'Play'}

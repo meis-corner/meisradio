@@ -1,14 +1,7 @@
 import React, { useEffect, useRef, useCallback, useState } from 'react'
 import {
-  Sliders,
-  Plus,
-  RotateCcw,
   Trash2,
-  X,
-  Download,
-  Upload,
-  Headphones,
-  Sparkles
+  X
 } from 'lucide-react'
 import { CustomNumberInput } from './CustomNumberInput'
 import { CustomSelect } from './CustomSelect'
@@ -250,11 +243,10 @@ export const EQPanel: React.FC<EQPanelProps> = ({
       })
     }
 
-    const theme10Color =
-      getComputedStyle(document.documentElement).getPropertyValue('--theme-10').trim() || '#10b981'
+    const lineColor = '#e4e4e7'
     ctx.beginPath()
     ctx.lineWidth = 3
-    ctx.strokeStyle = isEqEnabled ? theme10Color : '#52525b'
+    ctx.strokeStyle = isEqEnabled ? lineColor : '#52525b'
 
     for (let i = 0; i < drawWidth; i++) {
       const db = 20 * Math.log10(totalMag[i]) + (isEqEnabled ? preampGain : 0)
@@ -272,7 +264,7 @@ export const EQPanel: React.FC<EQPanelProps> = ({
 
     if (isEqEnabled) {
       ctx.globalAlpha = 0.1
-      ctx.fillStyle = theme10Color
+      ctx.fillStyle = lineColor
     } else {
       ctx.fillStyle = 'rgba(82, 82, 91, 0.05)'
     }
@@ -321,17 +313,14 @@ export const EQPanel: React.FC<EQPanelProps> = ({
 
             {/* HEADER */}
             <div className="flex items-center justify-between pb-4 border-b border-zinc-800 mb-4 shrink-0 gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <Sliders className="text-theme-10 shrink-0" size={22} />
-                <div className="min-w-0">
-                  <h2 className="text-lg font-bold text-white leading-tight truncate">
-                    {t('modals.eq.title')}
-                  </h2>
-                </div>
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold text-white leading-tight truncate">
+                  {t('modals.eq.title')}
+                </h2>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <label className="flex items-center gap-2 cursor-pointer bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800 transition hover:border-theme-10">
+                <label className="flex items-center gap-2 cursor-pointer bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800 transition hover:border-zinc-600">
                   <span className="text-zinc-300 text-xs font-semibold">
                     {t('modals.eq.enableEq')}
                   </span>
@@ -339,12 +328,12 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                     type="checkbox"
                     checked={isEqEnabled}
                     onChange={(e) => setIsEqEnabled(e.target.checked)}
-                    className="w-4 h-4 accent-theme-10 cursor-pointer"
+                    className="w-4 h-4 accent-zinc-300 cursor-pointer"
                   />
                 </label>
 
                 <label
-                  className="flex items-center gap-2 cursor-pointer bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800 transition hover:border-theme-10"
+                  className="flex items-center gap-2 cursor-pointer bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800 transition hover:border-zinc-600"
                   title="Crossfeed (Headphone Spatializer DSP)"
                 >
                   <span className="text-zinc-300 text-xs font-semibold">Crossfeed</span>
@@ -352,47 +341,47 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                     type="checkbox"
                     checked={crossfeedEnabled}
                     onChange={(e) => setCrossfeedEnabled(e.target.checked)}
-                    className="w-4 h-4 accent-theme-10 cursor-pointer"
+                    className="w-4 h-4 accent-zinc-300 cursor-pointer"
                   />
                 </label>
 
                 <button
                   onClick={() => setShowAutoEqModal(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-theme-10/20 hover:bg-theme-10/30 text-theme-10 border border-theme-10/30 rounded-lg text-xs font-semibold transition"
+                  className="px-3 py-1.5 bg-white/10 hover:bg-white/15 text-zinc-200 border border-white/15 rounded-lg text-xs font-semibold transition"
                   title="AutoEQ Profiles"
                 >
-                  <Headphones size={15} /> AutoEQ
+                  AutoEQ
                 </button>
 
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs font-medium transition"
+                  className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs font-medium transition"
                   title={t('modals.eq.importFile')}
                 >
-                  <Upload size={14} /> {t('modals.eq.importFile')}
+                  {t('modals.eq.importFile')}
                 </button>
 
                 <button
                   onClick={handleExportFile}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs font-medium transition"
+                  className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs font-medium transition"
                   title={t('modals.eq.exportFile')}
                 >
-                  <Download size={14} /> {t('modals.eq.exportFile')}
+                  {t('modals.eq.exportFile')}
                 </button>
 
                 <button
                   onClick={handleAddBand}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-theme-10 hover:bg-theme-10/80 text-white rounded-lg text-xs font-medium transition"
+                  className="px-3 py-1.5 bg-zinc-200 hover:bg-white text-zinc-950 rounded-lg text-xs font-medium transition"
                 >
-                  <Plus size={15} /> + Band
+                  + Band
                 </button>
 
                 <button
                   onClick={handleResetEQ}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs transition"
+                  className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg text-xs transition"
                   title={t('modals.eq.reset')}
                 >
-                  <RotateCcw size={14} /> {t('modals.eq.reset')}
+                  {t('modals.eq.reset')}
                 </button>
 
                 <button
@@ -428,7 +417,7 @@ export const EQPanel: React.FC<EQPanelProps> = ({
             >
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-zinc-300">{t('modals.eq.preamp')}:</span>
-                <span className="font-mono text-theme-10 font-bold">
+                <span className="font-mono text-zinc-200 font-bold">
                   {preampGain > 0 ? `+${preampGain.toFixed(1)}` : preampGain.toFixed(1)} dB
                 </span>
                 <span className="text-[10px] text-zinc-500 italic">(AutoEQ Preamp)</span>
@@ -450,9 +439,9 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                   )
                   setPreampGain(nextPreamp)
                 }}
-                className="w-48 sm:w-64 h-1.5 rounded-lg appearance-none cursor-pointer accent-theme-10"
+                className="w-48 sm:w-64 h-1.5 rounded-lg appearance-none cursor-pointer accent-zinc-300"
                 style={{
-                  background: `linear-gradient(to right, var(--theme-10) ${Math.max(0, Math.min(100, ((preampGain + 20) / 30) * 100))}%, #27272a ${Math.max(0, Math.min(100, ((preampGain + 20) / 30) * 100))}%)`
+                  background: `linear-gradient(to right, #d4d4d8 ${Math.max(0, Math.min(100, ((preampGain + 20) / 30) * 100))}%, #27272a ${Math.max(0, Math.min(100, ((preampGain + 20) / 30) * 100))}%)`
                 }}
               />
             </div>
@@ -560,7 +549,7 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                     >
                       <div className="flex justify-between text-zinc-400">
                         <span>{t('modals.eq.gain')}</span>
-                        <span className="font-mono text-theme-10 font-bold">
+                        <span className="font-mono text-zinc-200 font-bold">
                           {band.gain > 0 ? `+${band.gain}` : band.gain} dB
                         </span>
                       </div>
@@ -598,9 +587,9 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                           }
                           requestAnimationFrame(drawEQCanvas)
                         }}
-                        className="w-full h-1.5 rounded-lg appearance-none cursor-pointer accent-theme-10"
+                        className="w-full h-1.5 rounded-lg appearance-none cursor-pointer accent-zinc-300"
                         style={{
-                          background: `linear-gradient(to right, var(--theme-10) ${((band.gain + 20) / 40) * 100}%, #27272a ${((band.gain + 20) / 40) * 100}%)`
+                          background: `linear-gradient(to right, #d4d4d8 ${((band.gain + 20) / 40) * 100}%, #27272a ${((band.gain + 20) / 40) * 100}%)`
                         }}
                       />
                     </div>
@@ -608,7 +597,7 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                     {/* Delete Button */}
                     <button
                       onClick={() => handleDeleteBand(band.id)}
-                      className="p-2 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-md transition mt-3"
+                      className="p-2 text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800 rounded-md transition mt-3"
                       title={t('common.delete')}
                     >
                       <Trash2 size={16} />
@@ -622,12 +611,9 @@ export const EQPanel: React.FC<EQPanelProps> = ({
             {showAutoEqModal && (
               <div className="absolute inset-0 bg-zinc-950/95 backdrop-blur-md rounded-2xl p-6 z-50 flex flex-col animate-fade-in border border-zinc-800">
                 <div className="flex items-center justify-between pb-4 border-b border-zinc-800 mb-4">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="text-theme-10" size={20} />
-                    <h3 className="font-bold text-white text-base">
-                      AutoEQ Database (Harman Target)
-                    </h3>
-                  </div>
+                  <h3 className="font-bold text-white text-base">
+                    AutoEQ Database (Harman Target)
+                  </h3>
                   <button
                     onClick={() => setShowAutoEqModal(false)}
                     className="text-zinc-400 hover:text-white p-1"
@@ -642,7 +628,7 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                     value={searchHeadphone}
                     onChange={(e) => setSearchHeadphone(e.target.value)}
                     placeholder={t('modals.eq.searchHeadphonePlaceholder')}
-                    className="w-full bg-zinc-900 border border-zinc-700/60 rounded-xl py-2.5 px-4 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-theme-10"
+                    className="w-full bg-zinc-900 border border-zinc-700/60 rounded-xl py-2.5 px-4 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-zinc-500"
                   />
                 </div>
 
@@ -660,21 +646,21 @@ export const EQPanel: React.FC<EQPanelProps> = ({
                           onClick={() => applyAutoEqProfile(p)}
                           className={`p-3.5 rounded-xl border cursor-pointer transition flex items-center justify-between ${
                             isCurrent
-                              ? 'bg-theme-10/15 border-theme-10/50 shadow-lg shadow-theme-10/10'
+                              ? 'bg-white/10 border-white/25'
                               : 'bg-zinc-900/80 border-zinc-800 hover:bg-zinc-800/80 hover:border-zinc-700'
                           }`}
                         >
                           <div>
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-theme-10">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-300">
                               {p.brand}
                             </span>
                             <h4 className="font-bold text-white text-sm mt-0.5">{p.name}</h4>
                             <p className="text-[11px] text-zinc-400 mt-1">
-                              {p.category} • {p.bands.length} bands • Preamp {p.preamp}dB
+                              {p.category} • {p.bands.length} {p.bands.length === 1 ? 'band' : 'bands'} • Preamp {p.preamp}dB
                             </p>
                           </div>
                           <button
-                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isCurrent ? 'bg-theme-10 text-white' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}`}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isCurrent ? 'bg-zinc-200 text-zinc-950' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}`}
                           >
                             {isCurrent ? 'Active' : 'Apply'}
                           </button>

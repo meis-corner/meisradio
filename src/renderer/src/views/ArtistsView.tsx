@@ -114,8 +114,10 @@ export const ArtistsView: React.FC<ArtistsViewProps> = ({
                 {activeArtist.name}
               </h2>
               <p className="text-sm text-zinc-400 mb-4">
-                {activeArtist.albums.length} {t('artistsView.albumCount')} •{' '}
-                {activeArtist.tracks.length} {t('artistsView.trackCount')}
+                {activeArtist.albums.length}{' '}
+                {t('artistsView.albumCount', { count: activeArtist.albums.length })} •{' '}
+                {activeArtist.tracks.length}{' '}
+                {t('artistsView.trackCount', { count: activeArtist.tracks.length })}
               </p>
               <div className="flex items-center gap-3">
                 <button
@@ -187,7 +189,8 @@ export const ArtistsView: React.FC<ArtistsViewProps> = ({
                     </h4>
                     <p className="text-xs text-zinc-400 truncate mt-0.5">
                       {alb.year ? `${alb.year} • ` : ''}
-                      {alb.tracks.length} {t('artistsView.trackCount')}
+                      {alb.tracks.length}{' '}
+                      {t('artistsView.trackCount', { count: alb.tracks.length })}
                     </p>
                   </div>
                 </div>
@@ -226,8 +229,9 @@ export const ArtistsView: React.FC<ArtistsViewProps> = ({
             {searchQuery ? t('artistsView.searchResults') : t('artistsView.title')}
           </h2>
           <span className="text-zinc-500 text-xs sm:text-sm mb-1 whitespace-nowrap hidden sm:inline">
-            {artistsData.artistsList.length} {t('artistsView.artistCount')} • {libraryTracks.length}{' '}
-            {t('common.songs')}
+            {artistsData.artistsList.length}{' '}
+            {t('artistsView.artistCount', { count: artistsData.artistsList.length })} •{' '}
+            {libraryTracks.length} {t('common.songs', { count: libraryTracks.length })}
           </span>
         </div>
       </div>
@@ -325,8 +329,10 @@ export const ArtistsView: React.FC<ArtistsViewProps> = ({
                           {artist.name}
                         </h3>
                         <p className="text-xs text-zinc-400 mt-1">
-                          {artist.albumCount} {t('artistsView.albumCount')} • {artist.trackCount}{' '}
-                          {t('artistsView.trackCount')}
+                          {artist.albumCount}{' '}
+                          {t('artistsView.albumCount', { count: artist.albumCount })} •{' '}
+                          {artist.trackCount}{' '}
+                          {t('artistsView.trackCount', { count: artist.trackCount })}
                         </p>
                       </div>
                     </div>
@@ -408,7 +414,7 @@ export const ArtistsView: React.FC<ArtistsViewProps> = ({
                 const rowArtists = grp.rows[rowIndexInGroup] || []
                 return (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-2">
-                    {rowArtists.map((artist) => (
+                    {rowArtists.map((artist: any) => (
                       <div
                         key={artist.name}
                         onClick={() => setActiveArtist(artist)}
@@ -432,8 +438,10 @@ export const ArtistsView: React.FC<ArtistsViewProps> = ({
                               {artist.name}
                             </h3>
                             <p className="text-xs text-zinc-400 mt-1">
-                              {artist.albumCount} {t('artistsView.albumCount')} •{' '}
-                              {artist.trackCount} {t('artistsView.trackCount')}
+                              {artist.albumCount}{' '}
+                              {t('artistsView.albumCount', { count: artist.albumCount })} •{' '}
+                              {artist.trackCount}{' '}
+                              {t('artistsView.trackCount', { count: artist.trackCount })}
                             </p>
                           </div>
                         </div>

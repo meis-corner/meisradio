@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react'
-import { X, BarChart3, Clock, Disc3, Mic2, Music2, Sparkles, Headphones } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { useUIStore } from '../../stores/uiStore'
 import { useLibraryStore } from '../../stores/libraryStore'
@@ -134,16 +134,9 @@ export const MusicInsightsModal: React.FC = () => {
           >
             {/* Header */}
             <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-violet-500/20 text-violet-400">
-                  <BarChart3 size={22} />
-                </div>
-                <div>
-                  <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                    Mei&apos;s Music Insights
-                  </h2>
-                </div>
-              </div>
+              <h2 className="text-lg font-bold text-white">
+                Mei&apos;s Music Insights
+              </h2>
               <button
                 onClick={() => setShow(false)}
                 className="p-1.5 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white transition"
@@ -157,20 +150,20 @@ export const MusicInsightsModal: React.FC = () => {
               {/* Quick Metrics */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="bg-zinc-950/60 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-2 text-zinc-400 text-xs mb-1">
-                    <Music2 size={15} className="text-emerald-400" />
-                    <span>{t('insights.musicLibrary')}</span>
+                  <div className="text-zinc-400 text-xs mb-1">
+                    {t('insights.musicLibrary')}
                   </div>
                   <p className="text-2xl font-black text-white">
                     {stats.totalTracks.toLocaleString()}
                   </p>
-                  <p className="text-[11px] text-zinc-500 mt-1">{t('insights.tracksReady')}</p>
+                  <p className="text-[11px] text-zinc-500 mt-1">
+                    {t('insights.tracksReady', { count: stats.totalTracks })}
+                  </p>
                 </div>
 
                 <div className="bg-zinc-950/60 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-2 text-zinc-400 text-xs mb-1">
-                    <Clock size={15} className="text-amber-400" />
-                    <span>{t('insights.totalDuration')}</span>
+                  <div className="text-zinc-400 text-xs mb-1">
+                    {t('insights.totalDuration')}
                   </div>
                   <p className="text-2xl font-black text-white">
                     {stats.totalHours}h {stats.totalMinutes}m
@@ -179,14 +172,13 @@ export const MusicInsightsModal: React.FC = () => {
                 </div>
 
                 <div className="bg-zinc-950/60 border border-zinc-800/80 p-4 rounded-2xl">
-                  <div className="flex items-center gap-2 text-zinc-400 text-xs mb-1">
-                    <Headphones size={15} className="text-purple-400" />
-                    <span>Lossless Hi-Res</span>
+                  <div className="text-zinc-400 text-xs mb-1">
+                    Lossless Hi-Res
                   </div>
                   <p className="text-2xl font-black text-white">{stats.losslessPercent}%</p>
                   <p className="text-[11px] text-zinc-500 mt-1">
-                    {stats.flacCount} {t('insights.flacWavFiles')}
-                    {stats.dsdCount > 0 ? ` • ${stats.dsdCount} ${t('insights.dsdFiles')}` : ''}
+                    {stats.flacCount} {t('insights.flacWavFiles', { count: stats.flacCount })}
+                    {stats.dsdCount > 0 ? ` • ${stats.dsdCount} ${t('insights.dsdFiles', { count: stats.dsdCount })}` : ''}
                   </p>
                 </div>
               </div>
@@ -194,8 +186,7 @@ export const MusicInsightsModal: React.FC = () => {
               {/* Lossless Quality Progress Bar */}
               <div className="bg-zinc-950/40 border border-zinc-800/60 p-4 rounded-2xl space-y-2">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="font-semibold text-zinc-300 flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-yellow-400" />
+                  <span className="font-semibold text-zinc-300">
                     {t('insights.libraryQuality')}
                   </span>
                   <span className="text-zinc-500 text-[11px] font-mono">
@@ -209,17 +200,17 @@ export const MusicInsightsModal: React.FC = () => {
                 <div className="h-2.5 rounded-full overflow-hidden flex bg-zinc-800">
                   <div
                     style={{ width: `${stats.losslessPercent}%` }}
-                    className="bg-emerald-500 h-full transition-all"
+                    className="bg-zinc-300 h-full transition-all"
                     title={`${stats.flacCount} FLAC/WAV${stats.dsdCount > 0 ? `, ${stats.dsdCount} DSD` : ''}`}
                   />
                   <div
                     style={{ width: `${stats.mp3Percent}%` }}
-                    className="bg-sky-500 h-full transition-all"
+                    className="bg-zinc-500 h-full transition-all"
                     title="MP3 / Compressed"
                   />
                   <div
                     style={{ width: `${stats.otherPercent}%` }}
-                    className="bg-zinc-600 h-full transition-all"
+                    className="bg-zinc-700 h-full transition-all"
                     title={t('insights.otherFormat')}
                   />
                 </div>
@@ -229,8 +220,7 @@ export const MusicInsightsModal: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 {/* Top Artists */}
                 <div className="bg-zinc-950/40 border border-zinc-800/60 p-4 rounded-2xl">
-                  <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <Mic2 size={14} className="text-rose-400" />
+                  <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3">
                     {t('insights.topArtists')}
                   </h3>
                   {stats.sortedArtists.length === 0 ? (
@@ -245,12 +235,10 @@ export const MusicInsightsModal: React.FC = () => {
                             <span
                               className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] shrink-0 ${
                                 i === 0
-                                  ? 'bg-amber-500/20 text-amber-400'
+                                  ? 'bg-white/15 text-white'
                                   : i === 1
                                     ? 'bg-zinc-700 text-zinc-300'
-                                    : i === 2
-                                      ? 'bg-orange-800/30 text-orange-400'
-                                      : 'bg-zinc-800 text-zinc-500'
+                                    : 'bg-zinc-800 text-zinc-500'
                               }`}
                             >
                               {i + 1}
@@ -258,7 +246,7 @@ export const MusicInsightsModal: React.FC = () => {
                             <span className="text-zinc-300 font-medium truncate">{artist}</span>
                           </div>
                           <span className="text-zinc-500 text-[11px] font-mono shrink-0">
-                            {count} {t('insights.tracksSuffix')}
+                            {count} {t('insights.tracksSuffix', { count })}
                           </span>
                         </div>
                       ))}
@@ -268,8 +256,7 @@ export const MusicInsightsModal: React.FC = () => {
 
                 {/* Top Genres */}
                 <div className="bg-zinc-950/40 border border-zinc-800/60 p-4 rounded-2xl">
-                  <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <Disc3 size={14} className="text-cyan-400" />
+                  <h3 className="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-3">
                     {t('insights.topGenres')}
                   </h3>
                   {stats.sortedGenres.length === 0 ? (
@@ -287,7 +274,7 @@ export const MusicInsightsModal: React.FC = () => {
                             <span className="text-zinc-300 font-medium truncate">{genre}</span>
                           </div>
                           <span className="text-zinc-500 text-[11px] font-mono shrink-0">
-                            {count} {t('insights.tracksSuffix')}
+                            {count} {t('insights.tracksSuffix', { count })}
                           </span>
                         </div>
                       ))}

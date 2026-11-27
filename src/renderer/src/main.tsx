@@ -1,4 +1,7 @@
 import './assets/main.css'
+import { initTauriBridge } from './bridge/tauriBridge'
+
+initTauriBridge()
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

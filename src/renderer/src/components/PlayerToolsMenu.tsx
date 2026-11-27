@@ -7,7 +7,6 @@ import {
   List,
   Sliders,
   Timer,
-  Clock,
   ChevronDown,
   ChevronUp
 } from 'lucide-react'
@@ -93,14 +92,14 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
           onClick={() => setIsOpen((prev) => !prev)}
           className={`transition p-1.5 rounded-lg flex items-center gap-1 cursor-pointer ${
             isOpen || hasActiveFeature
-              ? 'text-theme-10 bg-theme-10/10'
+              ? 'text-white bg-white/10'
               : 'text-zinc-400 hover:text-white hover:bg-theme-30/40'
           }`}
           title={t('player.toolsMenu')}
         >
           <LayoutGrid size={18} />
           {sleepTimerMode !== 'off' && (
-            <span className="text-[10px] font-mono font-bold leading-none bg-theme-10/20 text-theme-10 px-1 py-0.5 rounded">
+            <span className="text-[10px] font-mono font-bold leading-none bg-white/15 text-zinc-200 px-1 py-0.5 rounded">
               {sleepTimerMode === 'end_of_track'
                 ? language === 'vi'
                   ? 'Bài'
@@ -122,12 +121,11 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
             >
               {/* Header */}
               <div className="px-2.5 py-1.5 border-b border-theme-30/50 flex items-center justify-between">
-                <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <LayoutGrid size={13} className="text-theme-10" />
+                <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">
                   {t('player.toolsMenu')}
                 </span>
                 {sleepTimerMode !== 'off' && (
-                  <span className="text-[10px] font-mono font-bold text-theme-10 bg-theme-10/10 px-1.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-bold text-zinc-200 bg-white/10 px-1.5 py-0.5 rounded-full">
                     {sleepTimerRemaining
                       ? `${Math.floor(sleepTimerRemaining / 60)}:${String(sleepTimerRemaining % 60).padStart(2, '0')}`
                       : language === 'vi'
@@ -146,19 +144,19 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition ${
                     showSpectrogramModal
-                      ? 'bg-theme-10/20 text-theme-10 font-semibold'
+                      ? 'bg-white/15 text-white font-semibold'
                       : 'text-zinc-300 hover:bg-theme-30/60 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Radio
                       size={16}
-                      className={showSpectrogramModal ? 'text-theme-10' : 'text-zinc-400'}
+                      className={showSpectrogramModal ? 'text-white' : 'text-zinc-400'}
                     />
                     <span className="text-xs font-medium">{t('player.spectrogram')}</span>
                   </div>
                   {showSpectrogramModal && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-theme-10" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
                   )}
                 </button>
               )}
@@ -185,12 +183,12 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition ${
                   showQueuePanel
-                    ? 'bg-theme-10/20 text-theme-10 font-semibold'
+                    ? 'bg-white/15 text-white font-semibold'
                     : 'text-zinc-300 hover:bg-theme-30/60 hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <List size={16} className={showQueuePanel ? 'text-theme-10' : 'text-zinc-400'} />
+                  <List size={16} className={showQueuePanel ? 'text-white' : 'text-zinc-400'} />
                   <span className="text-xs font-medium">{t('player.queue')}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -199,7 +197,7 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                       {playQueueLength}
                     </span>
                   )}
-                  {showQueuePanel && <span className="w-1.5 h-1.5 rounded-full bg-theme-10" />}
+                  {showQueuePanel && <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />}
                 </div>
               </button>
 
@@ -211,15 +209,15 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition ${
                   showEQ
-                    ? 'bg-theme-10/20 text-theme-10 font-semibold'
+                    ? 'bg-white/15 text-white font-semibold'
                     : 'text-zinc-300 hover:bg-theme-30/60 hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <Sliders size={16} className={showEQ ? 'text-theme-10' : 'text-zinc-400'} />
+                  <Sliders size={16} className={showEQ ? 'text-white' : 'text-zinc-400'} />
                   <span className="text-xs font-medium">{t('player.equalizer')}</span>
                 </div>
-                {showEQ && <span className="w-1.5 h-1.5 rounded-full bg-theme-10" />}
+                {showEQ && <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />}
               </button>
 
               {/* Feature: Sleep Timer (Collapsible Sub-menu) */}
@@ -228,20 +226,20 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                   onClick={() => setTimerExpanded((prev) => !prev)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition ${
                     sleepTimerMode !== 'off'
-                      ? 'bg-theme-10/10 text-theme-10 font-semibold'
+                      ? 'bg-white/10 text-white font-semibold'
                       : 'text-zinc-300 hover:bg-theme-30/60 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <Timer
                       size={16}
-                      className={sleepTimerMode !== 'off' ? 'text-theme-10' : 'text-zinc-400'}
+                      className={sleepTimerMode !== 'off' ? 'text-white' : 'text-zinc-400'}
                     />
                     <span className="text-xs font-medium">{t('player.sleepTimer')}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-zinc-400">
                     {sleepTimerMode !== 'off' && (
-                      <span className="text-[10px] font-mono font-bold text-theme-10">
+                      <span className="text-[10px] font-mono font-bold text-zinc-200">
                         {sleepTimerRemaining
                           ? `${Math.floor(sleepTimerRemaining / 60)}m`
                           : language === 'vi'
@@ -258,8 +256,8 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                 >
                   <div className="overflow-hidden">
                     <div className="pl-2 pr-1 space-y-0.5 bg-black/25 rounded-xl p-1.5 border border-theme-30/30">
-                      <div className="px-2 py-1 text-[10px] font-bold text-zinc-500 uppercase tracking-wider flex items-center gap-1 border-b border-zinc-800/60 mb-1">
-                        <Clock size={11} /> {t('player.sleepTimer')}
+                      <div className="px-2 py-1 text-[10px] font-bold text-zinc-500 uppercase tracking-wider border-b border-zinc-800/60 mb-1">
+                        {t('player.sleepTimer')}
                       </div>
                       {timerOptions.map((opt) => (
                         <button
@@ -272,13 +270,13 @@ export const PlayerToolsMenu: React.FC<PlayerToolsMenuProps> = React.memo(
                           }}
                           className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition flex items-center justify-between ${
                             sleepTimerMode === opt.mode
-                              ? 'bg-theme-10/20 text-theme-10 font-semibold'
+                              ? 'bg-white/15 text-white font-semibold'
                               : 'hover:bg-theme-30/70 text-zinc-300'
                           }`}
                         >
                           <span>{opt.label}</span>
                           {sleepTimerMode === opt.mode && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-theme-10" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-300" />
                           )}
                         </button>
                       ))}

@@ -219,7 +219,7 @@ export function useAppShortcuts({
     }
   })
 
-  // Global Shortcuts from Electron Main Process
+  // Global Shortcuts from Tauri backend
   useEffect(() => {
     if (!window.api?.onGlobalShortcut) return
 
@@ -277,6 +277,42 @@ export function useAppShortcuts({
 
   // Global Drag & Drop File Handler
   useEffect(() => {
+    if (typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window) {
+      let unlisten: (() => void) | undefined
+      let disposed = false
+      import('@tauri-apps/api/webview')
+        .then(({ getCurrentWebview }) =>
+          getCurrentWebview().onDragDropEvent((event) => {
+            if (disposed) return
+            if (event.payload.type === 'enter' || event.payload.type === 'over') {
+              setIsDraggingFile(true)
+            } else if (event.payload.type === 'leave') {
+              setIsDraggingFile(false)
+            } else if (event.payload.type === 'drop') {
+              setIsDraggingFile(false)
+              const paths = event.payload.paths || []
+              if (paths.length > 0) {
+                const pseudoFiles = paths.map((p) => {
+                  const name = p.split(/[\\/]/).pop() || p
+                  return { path: p, name } as unknown as File
+                })
+                onFilesDropped?.(pseudoFiles)
+              }
+            }
+          })
+        )
+        .then((fn) => {
+          if (disposed) fn()
+          else unlisten = fn
+        })
+        .catch(() => {})
+
+      return () => {
+        disposed = true
+        unlisten?.()
+      }
+    }
+
     const handleDragEnter = (e: DragEvent) => {
       e.preventDefault()
       e.stopPropagation()

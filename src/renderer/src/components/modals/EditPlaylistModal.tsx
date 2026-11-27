@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Image as ImageIcon, X, Trash2, FolderOpen } from 'lucide-react'
+import { Image as ImageIcon, X, FolderOpen } from 'lucide-react'
 import { useTranslation } from '../../locales'
 import { formatImageSource } from '../../utils/urlUtils'
 import { AnimatePresence, motion } from 'motion/react'
@@ -131,7 +131,7 @@ export const EditPlaylistModal: React.FC<EditPlaylistModalProps> = ({
                 <div className="flex items-center gap-5">
                   <div
                     onClick={handlePickImage}
-                    className="w-28 h-28 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-theme-10 overflow-hidden relative group cursor-pointer flex items-center justify-center shrink-0 shadow-md transition"
+                    className="w-28 h-28 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-zinc-600 overflow-hidden relative group cursor-pointer flex items-center justify-center shrink-0 shadow-md transition"
                     title={t('modals.editPlaylist.chooseImage')}
                   >
                     {previewUrl ? (
@@ -160,18 +160,16 @@ export const EditPlaylistModal: React.FC<EditPlaylistModalProps> = ({
                     <button
                       type="button"
                       onClick={handlePickImage}
-                      className="flex items-center gap-2 px-3.5 py-2 bg-theme-30 hover:bg-zinc-700 text-zinc-200 hover:text-white text-xs font-medium rounded-lg transition"
+                      className="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 hover:text-white text-xs font-medium rounded-lg transition"
                     >
-                      <FolderOpen size={15} />
                       {t('modals.editPlaylist.chooseImage')}
                     </button>
                     {previewUrl && (
                       <button
                         type="button"
                         onClick={handleRemoveImage}
-                        className="flex items-center gap-2 px-3.5 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-medium rounded-lg transition"
+                        className="px-3.5 py-2 bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-medium rounded-lg transition"
                       >
-                        <Trash2 size={15} />
                         {t('modals.editPlaylist.removeImage')}
                       </button>
                     )}
@@ -182,7 +180,7 @@ export const EditPlaylistModal: React.FC<EditPlaylistModalProps> = ({
               {/* Tên Playlist */}
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
-                  {t('modals.editPlaylist.nameLabel')} <span className="text-red-400">*</span>
+                  {t('modals.editPlaylist.nameLabel')} <span className="text-zinc-300">*</span>
                 </label>
                 <input
                   type="text"
@@ -190,7 +188,7 @@ export const EditPlaylistModal: React.FC<EditPlaylistModalProps> = ({
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t('modals.editPlaylist.namePlaceholder')}
                   required
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-theme-10 transition placeholder:text-zinc-600"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-zinc-500 transition placeholder:text-zinc-600"
                   autoFocus
                 />
               </div>
@@ -205,7 +203,7 @@ export const EditPlaylistModal: React.FC<EditPlaylistModalProps> = ({
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder={t('modals.editPlaylist.descPlaceholder')}
                   rows={3}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-theme-10 transition placeholder:text-zinc-600 resize-none"
+                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-zinc-500 transition placeholder:text-zinc-600 resize-none"
                 />
               </div>
 
@@ -222,7 +220,7 @@ export const EditPlaylistModal: React.FC<EditPlaylistModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSaving || !name.trim()}
-                  className="bg-theme-10 hover:bg-theme-10/90 disabled:opacity-50 text-white px-6 py-2 rounded-xl text-sm font-medium transition shadow-lg shadow-theme-10/20 flex items-center gap-2"
+                  className="bg-zinc-200 hover:bg-white disabled:opacity-50 text-zinc-950 px-6 py-2 rounded-xl text-sm font-medium transition flex items-center gap-2"
                 >
                   {isSaving ? t('common.loading') : t('modals.editPlaylist.save')}
                 </button>

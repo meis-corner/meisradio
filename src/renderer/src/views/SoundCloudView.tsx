@@ -131,7 +131,8 @@ export const SoundCloudView: React.FC<SoundCloudViewProps> = ({
                     {activeAlbum.title}
                   </h2>
                   <p className="text-sm text-zinc-400 mb-4">
-                    {activeAlbum.tracks?.length || 0} {t('common.songs')}
+                    {activeAlbum.tracks?.length || 0}{' '}
+                    {t('common.songs', { count: activeAlbum.tracks?.length || 0 })}
                   </p>
                   {activeAlbum.tracks && activeAlbum.tracks.length > 0 && (
                     <div className="flex items-center gap-3">

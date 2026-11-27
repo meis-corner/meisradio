@@ -836,8 +836,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </h3>
           </div>
           <span className="text-xs text-zinc-400 px-3 py-1 rounded-full bg-zinc-900/80 border border-zinc-800">
-            {libraryPaths.length} {t('settings.library.folderCount')} • {libraryTracks.length}{' '}
-            {t('common.songs')}
+            {libraryPaths.length} {t('settings.library.folderCount', { count: libraryPaths.length })}{' '}
+            • {libraryTracks.length} {t('common.songs', { count: libraryTracks.length })}
           </span>
         </div>
 
@@ -1512,7 +1512,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <Database size={16} className="text-theme-10 shrink-0" />
               <div className="min-w-0">
                 <p className="text-zinc-200 text-sm font-medium">{t('settings.cache.title')}</p>
-                <p className="text-xs text-zinc-500 mt-0.5">{t('settings.cache.desc')}</p>
               </div>
             </div>
             <button
@@ -1564,25 +1563,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               {
                 key: 'ram',
                 title: t('settings.cache.ram'),
-                desc: t('settings.cache.ramDesc'),
                 onClear: () => runClearCache('ram', ['ram'])
               },
               {
                 key: 'images',
                 title: t('settings.cache.images'),
-                desc: t('settings.cache.imagesDesc'),
                 onClear: () => runClearCache('images', ['images'])
               },
               {
                 key: 'waveform',
                 title: t('settings.cache.waveform'),
-                desc: t('settings.cache.waveformDesc'),
                 onClear: () => runClearCache('waveform', ['waveform'])
               },
               {
                 key: 'lyricsTheme',
                 title: t('settings.cache.lyricsTheme'),
-                desc: t('settings.cache.lyricsThemeDesc'),
                 onClear: () => runClearCache('lyricsTheme', ['lyrics', 'theme'])
               }
             ].map((item) => (
@@ -1592,7 +1587,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               >
                 <div className="min-w-0">
                   <p className="text-zinc-200 text-sm font-medium truncate">{item.title}</p>
-                  <p className="text-xs text-zinc-500 mt-0.5">{item.desc}</p>
                 </div>
                 <button
                   type="button"
@@ -1613,7 +1607,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-red-500/5 border border-red-500/20">
             <div className="min-w-0">
               <p className="text-zinc-200 text-sm font-medium">{t('settings.cache.metadata')}</p>
-              <p className="text-xs text-zinc-500 mt-0.5">{t('settings.cache.metadataDesc')}</p>
             </div>
             <button
               type="button"
@@ -1635,9 +1628,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <span className="block text-zinc-200 text-sm font-medium">
                   {t('settings.cache.autoDeepClean')}
                 </span>
-                <span className="block text-xs text-zinc-500 mt-0.5">
-                  {t('settings.cache.autoDeepCleanDesc')}
-                </span>
               </span>
               <input
                 type="checkbox"
@@ -1650,9 +1640,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <span className="min-w-0">
                 <span className="block text-zinc-200 text-sm font-medium">
                   {t('settings.cache.clearOnStartup')}
-                </span>
-                <span className="block text-xs text-zinc-500 mt-0.5">
-                  {t('settings.cache.clearOnStartupDesc')}
                 </span>
               </span>
               <input

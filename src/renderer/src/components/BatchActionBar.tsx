@@ -70,7 +70,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
       usePlayerStore.getState().setCurrentTrack(matched[0])
       usePlayerStore.getState().setIsPlaying(true)
       showToast(
-        `${t('batchActions.playSelected')}: ${matched.length} ${t('common.tracks')}`,
+        `${t('batchActions.playSelected')}: ${matched.length} ${t('common.tracks', { count: matched.length })}`,
         'success'
       )
     }
@@ -86,7 +86,9 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
     if (matched.length > 0) {
       usePlayerStore.getState().addToQueue(matched)
       showToast(
-        t('toasts.addedToQueue', { title: `${matched.length} ${t('common.tracks')}` }),
+        t('toasts.addedToQueue', {
+          title: `${matched.length} ${t('common.tracks', { count: matched.length })}`
+        }),
         'success'
       )
     }
@@ -122,7 +124,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
     if (paths.length === 0) return
 
     const confirmed = window.confirm(
-      `${t('batchActions.deleteSelected')} (${paths.length} ${t('common.tracks')})?`
+      `${t('batchActions.deleteSelected')} (${paths.length} ${t('common.tracks', { count: paths.length })})?`
     )
     if (!confirmed) return
 
@@ -139,7 +141,9 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
         .setLibraryTracks((prev) => prev.filter((trk) => !trackMatchesKeys(trk, keySet)))
       await removeTrackKeysFromStores(paths)
       showToast(
-        t('toasts.movedToTrash', { title: `${paths.length} ${t('common.tracks')}` }),
+        t('toasts.movedToTrash', {
+          title: `${paths.length} ${t('common.tracks', { count: paths.length })}`
+        }),
         'info'
       )
       handleClear()
@@ -196,7 +200,7 @@ export const BatchActionBar: React.FC<BatchActionBarProps> = ({
               title={t('favorites.addToFavorites') || 'Add to Favorites'}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-zinc-200 hover:text-white bg-zinc-800/80 hover:bg-zinc-700 border border-zinc-700/60 transition cursor-pointer"
             >
-              <Heart size={14} className="text-rose-500 fill-rose-500/20" />
+              <Heart size={14} className="text-zinc-300 fill-zinc-300/20" />
               <span className="hidden md:inline">{t('favorites.favorites') || 'Favorite'}</span>
             </button>
 

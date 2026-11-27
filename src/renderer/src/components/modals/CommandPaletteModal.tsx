@@ -73,7 +73,7 @@ export interface TrackItem {
   [key: string]: unknown
 }
 
-interface ElectronAPI {
+interface BridgeAPI {
   setBitPerfect?: (
     enabled: boolean,
     currentVol?: number,
@@ -86,9 +86,9 @@ interface ElectronAPI {
   toggleMiniPlayer?: (isMini: boolean) => Promise<unknown>
 }
 
-const getElectronApi = (): ElectronAPI | undefined => {
+const getBridgeApi = (): BridgeAPI | undefined => {
   return typeof window !== 'undefined'
-    ? (window as unknown as { api?: ElectronAPI }).api
+    ? (window as unknown as { api?: BridgeAPI }).api
     : undefined
 }
 
@@ -380,7 +380,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       try {
         localStorage.setItem('meis_accent_color_mode', 'custom')
         localStorage.setItem('meis_custom_accent_color', colorHex)
-        const api = getElectronApi()
+        const api = getBridgeApi()
         if (api?.saveConfig) {
           void api.saveConfig({ accentColorMode: 'custom', customAccentColor: colorHex })
         }
@@ -404,7 +404,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         subtitle: currentTrack
           ? `${t('common.tracks')}: "${currentTrack.title}"`
           : t('spotlight.cmdSmartRadioDesc'),
-        icon: <Radio size={16} className="text-emerald-400" />,
+        icon: <Radio size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -421,9 +421,9 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             : ''
           : '',
         icon: isPlaying ? (
-          <Pause size={16} className="text-amber-400" />
+          <Pause size={16} className="text-zinc-400" />
         ) : (
-          <Play size={16} className="text-emerald-400" />
+          <Play size={16} className="text-zinc-400" />
         ),
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
@@ -436,7 +436,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-next-track',
         title: t('spotlight.cmdNext'),
-        icon: <SkipForward size={16} className="text-emerald-400" />,
+        icon: <SkipForward size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -447,7 +447,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-prev-track',
         title: t('spotlight.cmdPrev'),
-        icon: <SkipBack size={16} className="text-emerald-400" />,
+        icon: <SkipBack size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -458,7 +458,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-toggle-shuffle',
         title: isShuffle ? t('spotlight.cmdShuffleOff') : t('spotlight.cmdShuffleOn'),
-        icon: <Shuffle size={16} className={isShuffle ? 'text-emerald-400' : 'text-zinc-400'} />,
+        icon: <Shuffle size={16} className={isShuffle ? 'text-white' : 'text-zinc-400'} />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -475,7 +475,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               ? t('spotlight.cmdRepeatOne')
               : t('spotlight.cmdRepeatOff'),
         icon: (
-          <Repeat size={16} className={repeatMode > 0 ? 'text-emerald-400' : 'text-zinc-400'} />
+          <Repeat size={16} className={repeatMode > 0 ? 'text-white' : 'text-zinc-400'} />
         ),
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
@@ -487,7 +487,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-vol-up',
         title: t('spotlight.cmdVolumeUp'),
-        icon: <Volume2 size={16} className="text-sky-400" />,
+        icon: <Volume2 size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -498,7 +498,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-vol-down',
         title: t('spotlight.cmdVolumeDown'),
-        icon: <Volume1 size={16} className="text-sky-400" />,
+        icon: <Volume1 size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -509,7 +509,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-toggle-mute',
         title: t('spotlight.cmdMute'),
-        icon: <VolumeX size={16} className="text-rose-400" />,
+        icon: <VolumeX size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -520,7 +520,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-seek-fwd',
         title: t('spotlight.cmdSeekForward'),
-        icon: <SkipForward size={16} className="text-blue-400" />,
+        icon: <SkipForward size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -531,7 +531,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-seek-bwd',
         title: t('spotlight.cmdSeekBackward'),
-        icon: <SkipBack size={16} className="text-blue-400" />,
+        icon: <SkipBack size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -542,7 +542,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-clear-queue',
         title: t('spotlight.cmdClearQueue'),
-        icon: <X size={16} className="text-rose-400" />,
+        icon: <X size={16} className="text-zinc-400" />,
         category: 'playback',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -554,7 +554,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-toggle-lyrics',
         title: t('spotlight.cmdToggleLyrics'),
-        icon: <Mic2 size={16} className="text-pink-400" />,
+        icon: <Mic2 size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -565,7 +565,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-toggle-vinyl',
         title: t('spotlight.cmdToggleVinyl'),
-        icon: <Disc size={16} className="text-indigo-400" />,
+        icon: <Disc size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -584,7 +584,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-bitperfect-toggle',
         title: bitPerfectEnabled ? t('spotlight.cmdBitPerfectOff') : t('spotlight.cmdBitPerfectOn'),
         subtitle: t('spotlight.cmdBitPerfectDesc'),
-        icon: <ShieldCheck size={16} className="text-purple-400" />,
+        icon: <ShieldCheck size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: async () => {
@@ -596,7 +596,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           // Fallback: đồng bộ volume + output type như SettingsView
           const nextVal = !bitPerfectEnabled
           try {
-            const api = getElectronApi()
+            const api = getBridgeApi()
             if (api?.setBitPerfect) {
               await api.setBitPerfect(nextVal, usePlayerStore.getState().volume, bitPerfectType)
             }
@@ -610,7 +610,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-loudness-toggle',
         title: loudnessNormalization ? t('spotlight.cmdLoudnessOff') : t('spotlight.cmdLoudnessOn'),
         subtitle: t('spotlight.cmdLoudnessDesc'),
-        icon: <Volume2 size={16} className="text-teal-400" />,
+        icon: <Volume2 size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -622,7 +622,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-eq',
         title: t('spotlight.cmdEQ'),
         subtitle: t('spotlight.cmdEQDesc'),
-        icon: <Sliders size={16} className="text-blue-400" />,
+        icon: <Sliders size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -634,7 +634,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-spectrogram',
         title: t('spotlight.cmdSpectrogram'),
         subtitle: t('spotlight.cmdSpectrogramDesc'),
-        icon: <Activity size={16} className="text-cyan-400" />,
+        icon: <Activity size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -647,7 +647,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-timer-15',
         title: t('spotlight.cmdSleepTimer15'),
-        icon: <Clock size={16} className="text-orange-400" />,
+        icon: <Clock size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -659,7 +659,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-timer-30',
         title: t('spotlight.cmdSleepTimer30'),
-        icon: <Clock size={16} className="text-orange-400" />,
+        icon: <Clock size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -671,7 +671,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-timer-45',
         title: t('spotlight.cmdSleepTimer45'),
-        icon: <Clock size={16} className="text-orange-400" />,
+        icon: <Clock size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -683,7 +683,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-timer-60',
         title: t('spotlight.cmdSleepTimer60'),
-        icon: <Clock size={16} className="text-orange-400" />,
+        icon: <Clock size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -695,7 +695,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-timer-end',
         title: t('spotlight.cmdSleepTimerEnd'),
-        icon: <Clock size={16} className="text-amber-400" />,
+        icon: <Clock size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -722,7 +722,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-insights',
         title: t('spotlight.cmdInsights'),
         subtitle: t('spotlight.cmdInsightsDesc'),
-        icon: <BarChart3 size={16} className="text-violet-400" />,
+        icon: <BarChart3 size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -734,7 +734,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-backup',
         title: t('spotlight.cmdBackup'),
         subtitle: t('spotlight.cmdBackupDesc'),
-        icon: <Download size={16} className="text-cyan-400" />,
+        icon: <Download size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -746,7 +746,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-mini-player',
         title: t('spotlight.cmdMiniPlayer'),
         subtitle: t('spotlight.cmdMiniPlayerDesc'),
-        icon: <Monitor size={16} className="text-rose-400" />,
+        icon: <Monitor size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -755,10 +755,10 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             onToggleMiniPlayer()
             return
           }
-          // Fallback: thu nhỏ cửa sổ Electron như handleToggleMiniPlayer trong App
+          // Fallback: thu nhỏ cửa sổ Tauri như handleToggleMiniPlayer trong App
           setIsLyricsMaximized(false)
           setIsMiniPlayer(true)
-          const api = getElectronApi() as unknown as {
+          const api = getBridgeApi() as unknown as {
             toggleMiniPlayer?: (isMini: boolean) => Promise<unknown>
           }
           void api?.toggleMiniPlayer?.(true)
@@ -769,7 +769,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-home',
         title: t('spotlight.cmdNavHome'),
-        icon: <Home size={16} className="text-emerald-400" />,
+        icon: <Home size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -780,7 +780,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-ytm',
         title: t('spotlight.cmdNavYtm'),
-        icon: <Compass size={16} className="text-red-400" />,
+        icon: <Compass size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -791,7 +791,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-sc',
         title: t('spotlight.cmdNavSc'),
-        icon: <Compass size={16} className="text-amber-400" />,
+        icon: <Compass size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -802,7 +802,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-songs',
         title: t('spotlight.cmdNavSongs'),
-        icon: <Music size={16} className="text-blue-400" />,
+        icon: <Music size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -813,7 +813,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-playlists',
         title: t('spotlight.cmdNavPlaylists'),
-        icon: <Disc size={16} className="text-indigo-400" />,
+        icon: <Disc size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -824,7 +824,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-user-playlists',
         title: t('spotlight.cmdNavUserPlaylists'),
-        icon: <ListPlus size={16} className="text-purple-400" />,
+        icon: <ListPlus size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -835,7 +835,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-artists',
         title: t('spotlight.cmdNavArtists'),
-        icon: <Mic2 size={16} className="text-pink-400" />,
+        icon: <Mic2 size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -846,7 +846,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-genres',
         title: t('spotlight.cmdNavGenres'),
-        icon: <Layers size={16} className="text-teal-400" />,
+        icon: <Layers size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -857,7 +857,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-downloads',
         title: t('spotlight.cmdNavDownloads'),
-        icon: <FolderDown size={16} className="text-sky-400" />,
+        icon: <FolderDown size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -868,7 +868,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'nav-drive',
         title: t('spotlight.cmdNavDrive'),
-        icon: <Cloud size={16} className="text-cyan-400" />,
+        icon: <Cloud size={16} className="text-zinc-400" />,
         category: 'navigation',
         badge: t('spotlight.categoryNavigation'),
         action: () => {
@@ -892,7 +892,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-ui-classic',
         title: t('spotlight.cmdUiClassic'),
-        icon: <Sparkles size={16} className="text-emerald-400" />,
+        icon: <Sparkles size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -903,7 +903,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-ui-sleek',
         title: t('spotlight.cmdUiSleek'),
-        icon: <Feather size={16} className="text-teal-400" />,
+        icon: <Feather size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -914,7 +914,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-theme-dark',
         title: 'Dark Mode',
-        icon: <Moon size={16} className="text-indigo-400" />,
+        icon: <Moon size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -925,7 +925,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-theme-light',
         title: 'Light Mode',
-        icon: <Sun size={16} className="text-amber-400" />,
+        icon: <Sun size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -936,7 +936,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-mode-default',
         title: t('spotlight.cmdModeDefault'),
-        icon: <Monitor size={16} className="text-indigo-400" />,
+        icon: <Monitor size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -947,7 +947,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-mode-lite',
         title: t('spotlight.cmdModeLite'),
-        icon: <Feather size={16} className="text-amber-400" />,
+        icon: <Feather size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -958,7 +958,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-mode-core',
         title: t('spotlight.cmdModeCore'),
-        icon: <Cpu size={16} className="text-red-400" />,
+        icon: <Cpu size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -969,7 +969,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-view-table',
         title: t('spotlight.cmdViewTable'),
-        icon: <Table size={16} className="text-blue-400" />,
+        icon: <Table size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -980,7 +980,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-view-grid',
         title: t('spotlight.cmdViewGrid'),
-        icon: <LayoutGrid size={16} className="text-violet-400" />,
+        icon: <LayoutGrid size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -991,7 +991,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-view-compact',
         title: t('spotlight.cmdViewCompact'),
-        icon: <AlignJustify size={16} className="text-teal-400" />,
+        icon: <AlignJustify size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -1002,14 +1002,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-accent-track',
         title: t('spotlight.cmdAccentTrack'),
-        icon: <Palette size={16} className="text-emerald-400" />,
+        icon: <Palette size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
           setAccentColorMode('track')
           try {
             localStorage.setItem('meis_accent_color_mode', 'track')
-            const api = getElectronApi()
+            const api = getBridgeApi()
             if (api?.saveConfig) {
               void api.saveConfig({ accentColorMode: 'track' })
             }
@@ -1022,14 +1022,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       {
         id: 'cmd-accent-bg',
         title: t('spotlight.cmdAccentBg'),
-        icon: <Palette size={16} className="text-blue-400" />,
+        icon: <Palette size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
           setAccentColorMode('background')
           try {
             localStorage.setItem('meis_accent_color_mode', 'background')
-            const api = getElectronApi()
+            const api = getBridgeApi()
             if (api?.saveConfig) {
               void api.saveConfig({ accentColorMode: 'background' })
             }
@@ -1045,7 +1045,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-rescan-library',
         title: t('spotlight.cmdRescan'),
         subtitle: t('spotlight.cmdRescanDesc'),
-        icon: <RotateCcw size={16} className="text-cyan-400" />,
+        icon: <RotateCcw size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -1057,7 +1057,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: 'cmd-add-folder',
         title: t('spotlight.cmdAddFolder'),
         subtitle: t('spotlight.cmdAddFolderDesc'),
-        icon: <FolderSearch size={16} className="text-emerald-400" />,
+        icon: <FolderSearch size={16} className="text-zinc-400" />,
         category: 'action',
         badge: t('spotlight.categoryCommands'),
         action: () => {
@@ -1172,7 +1172,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `recent-${trk.id || trk.filePath}`,
           title: trk.title || 'Unknown Title',
           subtitle: `${trk.artist || 'Unknown Artist'} • ${trk.album || ''} • ${formatDuration(trk.duration)}`,
-          icon: <Play size={14} className="text-theme-10" />,
+          icon: <Play size={14} className="text-zinc-400" />,
           category: 'track',
           badge: t('spotlight.categoryRecent'),
           formatBadge: getTrackBadge(trk) || undefined,
@@ -1190,7 +1190,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               id: `track-${trk.id || trk.filePath}`,
               title: trk.title || 'Unknown Title',
               subtitle: `${trk.artist || 'Unknown Artist'} • ${trk.album || ''} • ${formatDuration(trk.duration)}`,
-              icon: <Play size={14} className="text-theme-10" />,
+              icon: <Play size={14} className="text-zinc-400" />,
               category: 'track',
               badge: t('spotlight.categoryTracks'),
               formatBadge: getTrackBadge(trk) || undefined,
@@ -1209,7 +1209,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `artist-${a.name}`,
           title: a.name,
           subtitle: t('spotlight.tracksCount', { count: a.trackCount || 0 }),
-          icon: <Mic2 size={15} className="text-pink-400" />,
+          icon: <Mic2 size={15} className="text-zinc-400" />,
           category: 'artist',
           badge: t('spotlight.categoryArtists'),
           action: () => handleGoToArtist(a.name)
@@ -1221,7 +1221,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `album-${alb.title}-${alb.artist}`,
           title: alb.title,
           subtitle: `${alb.artist} • ${t('spotlight.tracksCount', { count: alb.trackCount || 0 })}`,
-          icon: <Disc size={15} className="text-indigo-400" />,
+          icon: <Disc size={15} className="text-zinc-400" />,
           category: 'album',
           badge: t('spotlight.categoryAlbums'),
           action: () => handleGoToAlbum(alb)
@@ -1233,7 +1233,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `playlist-folder-${pl.name}`,
           title: pl.name,
           subtitle: `${t('sidebar.myPlaylists')} • ${t('spotlight.tracksCount', { count: (pl.tracks || []).length })}`,
-          icon: <Disc size={15} className="text-emerald-400" />,
+          icon: <Disc size={15} className="text-zinc-400" />,
           category: 'playlist',
           badge: t('sidebar.myPlaylists'),
           action: () => {
@@ -1247,7 +1247,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `playlist-user-${upl.id || upl.name}`,
           title: upl.name,
           subtitle: `${t('sidebar.userPlaylists')} • ${t('spotlight.tracksCount', { count: (upl.tracks || []).length })}`,
-          icon: <ListPlus size={15} className="text-purple-400" />,
+          icon: <ListPlus size={15} className="text-zinc-400" />,
           category: 'playlist',
           badge: t('sidebar.userPlaylists'),
           action: () => {
@@ -1265,7 +1265,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
         id: `recent-${trk.id || trk.filePath}`,
         title: trk.title || 'Unknown Title',
         subtitle: `${trk.artist || 'Unknown Artist'} • ${trk.album || ''} • ${formatDuration(trk.duration)}`,
-        icon: <Play size={14} className="text-theme-10" />,
+        icon: <Play size={14} className="text-zinc-400" />,
         category: 'track',
         badge: t('spotlight.categoryRecent'),
         formatBadge: getTrackBadge(trk) || undefined,
@@ -1307,7 +1307,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               id: `track-${trk.id || trk.filePath}`,
               title: trk.title || 'Unknown Title',
               subtitle: `${trk.artist || 'Unknown Artist'} • ${trk.album || ''} • ${formatDuration(trk.duration)}`,
-              icon: <Play size={14} className="text-theme-10" />,
+              icon: <Play size={14} className="text-zinc-400" />,
               category: 'track',
               badge: t('spotlight.categoryTracks'),
               formatBadge: getTrackBadge(trk) || undefined,
@@ -1330,7 +1330,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               id: `artist-${a.name}`,
               title: a.name,
               subtitle: t('spotlight.tracksCount', { count: a.trackCount || 0 }),
-              icon: <Mic2 size={15} className="text-pink-400" />,
+              icon: <Mic2 size={15} className="text-zinc-400" />,
               category: 'artist',
               badge: t('spotlight.categoryArtists'),
               action: () => handleGoToArtist(a.name)
@@ -1350,7 +1350,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
               id: `album-${alb.title}-${alb.artist}`,
               title: alb.title,
               subtitle: `${alb.artist} • ${t('spotlight.tracksCount', { count: alb.trackCount || 0 })}`,
-              icon: <Disc size={15} className="text-indigo-400" />,
+              icon: <Disc size={15} className="text-zinc-400" />,
               category: 'album',
               badge: t('spotlight.categoryAlbums'),
               action: () => handleGoToAlbum(alb)
@@ -1366,7 +1366,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 id: `playlist-user-${upl.id || upl.name}`,
                 title: upl.name,
                 subtitle: `${t('sidebar.userPlaylists')} • ${t('spotlight.tracksCount', { count: (upl.tracks || []).length })}`,
-                icon: <ListPlus size={15} className="text-purple-400" />,
+                icon: <ListPlus size={15} className="text-zinc-400" />,
                 category: 'playlist',
                 badge: t('sidebar.userPlaylists'),
                 action: () => {
@@ -1381,7 +1381,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 id: `playlist-folder-${pl.name}`,
                 title: pl.name,
                 subtitle: `${t('sidebar.myPlaylists')} • ${t('spotlight.tracksCount', { count: (pl.tracks || []).length })}`,
-                icon: <Disc size={15} className="text-emerald-400" />,
+                icon: <Disc size={15} className="text-zinc-400" />,
                 category: 'playlist',
                 badge: t('sidebar.myPlaylists'),
                 action: () => {
@@ -1401,7 +1401,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `online-ytm-${rawQuery}`,
           title: t('spotlight.onlineSearchYtm', { query: rawQuery }),
           subtitle: 'YouTube Music Online',
-          icon: <Compass size={15} className="text-red-400" />,
+          icon: <Compass size={15} className="text-zinc-400" />,
           category: 'online',
           badge: 'YouTube Music',
           action: () => {
@@ -1409,7 +1409,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             setSearchInput(rawQuery)
             setActiveView('home-ytm')
             setShow(false)
-            const api = getElectronApi()
+            const api = getBridgeApi()
             void api
               ?.searchOnline?.(rawQuery)
               .then((res: any) => {
@@ -1426,7 +1426,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `online-sc-${rawQuery}`,
           title: t('spotlight.onlineSearchSc', { query: rawQuery }),
           subtitle: 'SoundCloud Streaming',
-          icon: <Compass size={15} className="text-amber-400" />,
+          icon: <Compass size={15} className="text-zinc-400" />,
           category: 'online',
           badge: 'SoundCloud',
           action: () => {
@@ -1434,7 +1434,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             setSearchInput(rawQuery)
             setActiveView('home-soundcloud')
             setShow(false)
-            const api = getElectronApi()
+            const api = getBridgeApi()
             void api
               ?.searchScOnline?.(rawQuery)
               .then((res: any) => {
@@ -1453,14 +1453,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
           id: `online-slsk-${rawQuery}`,
           title: t('spotlight.onlineSearchSoulseek', { query: rawQuery }),
           subtitle: 'Soulseek P2P Lossless FLAC',
-          icon: <FolderDown size={15} className="text-sky-400" />,
+          icon: <FolderDown size={15} className="text-zinc-400" />,
           category: 'online',
           badge: 'Soulseek',
           action: () => {
             setSlskSearchQuery(rawQuery)
             setActiveView('downloads')
             setShow(false)
-            const api = getElectronApi()
+            const api = getBridgeApi()
             if (!api?.soulseekSearch) {
               setSlskSearchError(t('common.error'))
               return
@@ -1657,7 +1657,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 onClick={() => handleSelectTab('all')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTab === 'all'
-                    ? 'bg-theme-10/20 text-theme-10 border border-theme-10/40 shadow-sm'
+                    ? 'bg-white/15 text-white border border-white/25 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
                 }`}
               >
@@ -1670,7 +1670,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 onClick={() => handleSelectTab('tracks')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTab === 'tracks'
-                    ? 'bg-theme-10/20 text-theme-10 border border-theme-10/40 shadow-sm'
+                    ? 'bg-white/15 text-white border border-white/25 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
                 }`}
               >
@@ -1683,7 +1683,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 onClick={() => handleSelectTab('artists')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTab === 'artists'
-                    ? 'bg-theme-10/20 text-theme-10 border border-theme-10/40 shadow-sm'
+                    ? 'bg-white/15 text-white border border-white/25 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
                 }`}
               >
@@ -1696,7 +1696,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 onClick={() => handleSelectTab('albums')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTab === 'albums'
-                    ? 'bg-theme-10/20 text-theme-10 border border-theme-10/40 shadow-sm'
+                    ? 'bg-white/15 text-white border border-white/25 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
                 }`}
               >
@@ -1709,7 +1709,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 onClick={() => handleSelectTab('playlists')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTab === 'playlists'
-                    ? 'bg-theme-10/20 text-theme-10 border border-theme-10/40 shadow-sm'
+                    ? 'bg-white/15 text-white border border-white/25 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
                 }`}
               >
@@ -1722,7 +1722,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 onClick={() => handleSelectTab('commands')}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
                   activeTab === 'commands'
-                    ? 'bg-theme-10/20 text-theme-10 border border-theme-10/40 shadow-sm'
+                    ? 'bg-white/15 text-white border border-white/25 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/60 border border-transparent'
                 }`}
               >
@@ -1749,14 +1749,14 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`group flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition text-xs relative ${
                         isSelected
-                          ? 'bg-theme-10/15 border border-theme-10/35 text-white shadow-sm'
+                          ? 'bg-white/10 border border-white/20 text-white shadow-sm'
                           : 'hover:bg-zinc-800/60 border border-transparent text-zinc-300'
                       }`}
                     >
                       {/* Thumbnail / Icon container */}
                       <div
                         className={`w-9 h-9 rounded-lg shrink-0 flex items-center justify-center overflow-hidden transition ${
-                          isSelected ? 'bg-theme-10/20 ring-1 ring-theme-10/30' : 'bg-zinc-800'
+                          isSelected ? 'bg-white/15 ring-1 ring-white/25' : 'bg-zinc-800'
                         }`}
                       >
                         {item.category === 'track' && item.data ? (
@@ -1780,13 +1780,13 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                         <div className="flex items-center gap-2">
                           <p
                             className={`font-medium truncate ${
-                              isSelected ? 'text-theme-10 font-semibold' : 'text-zinc-100'
+                              isSelected ? 'text-white font-semibold' : 'text-zinc-100'
                             }`}
                           >
                             {item.title}
                           </p>
                           {item.formatBadge && (
-                            <span className="text-[9px] font-sans font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-theme-10 border border-theme-10/30 shrink-0">
+                            <span className="text-[9px] font-sans font-bold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0">
                               {item.formatBadge}
                             </span>
                           )}
@@ -1816,7 +1816,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                             }}
                             className={`p-1.5 rounded-lg transition opacity-0 group-hover:opacity-100 cursor-pointer ${
                               isSelected
-                                ? 'text-theme-10 hover:bg-theme-10/20 opacity-100'
+                                ? 'text-zinc-200 hover:bg-white/15 opacity-100'
                                 : 'text-zinc-400 hover:text-white hover:bg-zinc-700'
                             }`}
                             title={item.secondaryActionLabel || t('spotlight.actionAddToQueue')}
@@ -1826,7 +1826,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                         )}
 
                         {isSelected && (
-                          <span className="text-[10px] text-theme-10 font-mono font-semibold shrink-0 flex items-center gap-1">
+                          <span className="text-[10px] text-zinc-300 font-mono font-semibold shrink-0 flex items-center gap-1">
                             Enter ↵
                           </span>
                         )}
@@ -1873,7 +1873,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
                 <span className="text-zinc-400 font-mono text-[10px]">
                   {t('spotlight.resultsCount', { count: filteredItems.length })}
                 </span>
-                <span className="font-sans font-bold text-theme-10 text-sm tracking-wider">
+                <span className="font-sans font-bold text-zinc-200 text-sm tracking-wider">
                   {t('spotlight.title')}
                 </span>
               </div>

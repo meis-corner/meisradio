@@ -173,7 +173,7 @@ export const AudioSignalPath: React.FC<AudioSignalPathProps> = React.memo(
 
           {/* CONNECTOR 1 -> 2 */}
           <div className="flex items-center justify-center text-zinc-600 shrink-0 pt-4 px-0.5">
-            <span className={isPlaying ? 'text-theme-10 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
+            <span className={isPlaying ? 'text-zinc-300 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
               →
             </span>
           </div>
@@ -210,7 +210,7 @@ export const AudioSignalPath: React.FC<AudioSignalPathProps> = React.memo(
 
           {/* CONNECTOR 2 -> 3 */}
           <div className="flex items-center justify-center text-zinc-600 shrink-0 pt-4 px-0.5">
-            <span className={isPlaying ? 'text-theme-10 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
+            <span className={isPlaying ? 'text-zinc-300 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
               →
             </span>
           </div>
@@ -228,17 +228,14 @@ export const AudioSignalPath: React.FC<AudioSignalPathProps> = React.memo(
                 {isBASS
                   ? t('modals.spectrogram.bypassDsp')
                   : isEqEnabled
-                    ? t('modals.spectrogram.parametricEq').replace(
-                        '{count}',
-                        String(eqBands.length)
-                      )
+                    ? t('modals.spectrogram.parametricEq', { count: eqBands.length })
                     : t('modals.spectrogram.eqBypassed')}
               </div>
               <div className="text-[10px] font-mono text-zinc-400 mt-0.5 truncate">
                 {isBASS ? (
-                  <span className="text-emerald-400/90">{t('modals.spectrogram.dspNoFilter')}</span>
+                  <span className="text-zinc-300">{t('modals.spectrogram.dspNoFilter')}</span>
                 ) : isEqEnabled ? (
-                  <span className="text-sky-300/90">
+                  <span className="text-zinc-300">
                     Preamp: {preampGain >= 0 ? `+${preampGain.toFixed(1)}` : preampGain.toFixed(1)}{' '}
                     dB
                   </span>
@@ -251,7 +248,7 @@ export const AudioSignalPath: React.FC<AudioSignalPathProps> = React.memo(
 
           {/* CONNECTOR 3 -> 4 */}
           <div className="flex items-center justify-center text-zinc-600 shrink-0 pt-4 px-0.5">
-            <span className={isPlaying ? 'text-theme-10 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
+            <span className={isPlaying ? 'text-zinc-300 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
               →
             </span>
           </div>
@@ -284,7 +281,7 @@ export const AudioSignalPath: React.FC<AudioSignalPathProps> = React.memo(
 
           {/* CONNECTOR 4 -> 5 */}
           <div className="flex items-center justify-center text-zinc-600 shrink-0 pt-4 px-0.5">
-            <span className={isPlaying ? 'text-theme-10 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
+            <span className={isPlaying ? 'text-zinc-300 animate-pulse text-xs' : 'text-zinc-600 text-xs'}>
               →
             </span>
           </div>
@@ -304,7 +301,7 @@ export const AudioSignalPath: React.FC<AudioSignalPathProps> = React.memo(
               <div className="text-[10px] font-mono text-zinc-400 mt-0.5 truncate">
                 <span>{formatSampleRate(outputSampleRate)}</span>
                 <span className="text-zinc-600 mx-1">•</span>
-                <span className="text-emerald-400 font-bold">{outputFormatString}</span>
+                <span className="text-zinc-200 font-bold">{outputFormatString}</span>
               </div>
             </div>
           </div>

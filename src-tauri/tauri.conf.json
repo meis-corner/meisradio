@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Mei's Radio",
+  "productName": "Meis Radio",
   "version": "2.0.0",
   "identifier": "com.subzerofroze.meisradio",
   "build": {
